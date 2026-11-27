@@ -1,47 +1,10 @@
 // ===== CONFIGURAÇÃO — edite aqui =====
 // Número do WhatsApp comercial: 55 + DDD + número, só dígitos. Ex.: '5561999998888'
-const WHATSAPP = '55DDDNUMERO';
+const WHATSAPP = '5561982718508';
 // Demo do atendente de clínicas (Chatwoot). Enquanto o token estiver vazio, o botão abre o WhatsApp.
-const CHATWOOT_URL = '';
-const CHATWOOT_TOKEN = '';
-// Google Ads: ID da tag (AW-...) e os rótulos das ações de conversão. Vazio = rastreamento desligado.
-const GOOGLE_ADS_ID = '';
-const CONVERSAO_WHATSAPP = ''; // "Contato" (clicou no WhatsApp)
-const CONVERSAO_DEMO = ''; // "Testou a IAna" (mandou mensagem na demo)
-// Meta (Facebook/Instagram): ID do Pixel. Vazio = desligado.
-const META_PIXEL_ID = '';
+const CHATWOOT_URL = 'https://chat.venturesclinicas.com.br';
+const CHATWOOT_TOKEN = 'QQQKazxj7q66dH4reVLLHBog';
 // ======================================
-
-// ===== Rastreamento de anúncios =====
-(function () {
-  if (GOOGLE_ADS_ID) {
-    const s = document.createElement('script');
-    s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GOOGLE_ADS_ID;
-    document.head.appendChild(s);
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag('js', new Date());
-    window.gtag('config', GOOGLE_ADS_ID);
-  }
-  if (META_PIXEL_ID) {
-    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-    window.fbq('init', META_PIXEL_ID); window.fbq('track', 'PageView');
-  }
-})();
-
-// Registra uma conversão (no máximo 1 por tipo por visita, para não inflar os números).
-function registrarConversao(tipo) {
-  try { if (sessionStorage.getItem('conv-' + tipo)) return; sessionStorage.setItem('conv-' + tipo, '1'); } catch (e) {}
-  const rotulo = tipo === 'whatsapp' ? CONVERSAO_WHATSAPP : CONVERSAO_DEMO;
-  if (GOOGLE_ADS_ID && rotulo && window.gtag) {
-    window.gtag('event', 'conversion', { send_to: GOOGLE_ADS_ID + '/' + rotulo, value: 1.0, currency: 'BRL' });
-  }
-  if (META_PIXEL_ID && window.fbq) {
-    window.fbq('track', tipo === 'whatsapp' ? 'Contact' : 'Lead', { origem: document.body.dataset.pagina || 'site' });
-  }
-}
 
 (function () {
   // Botões de WhatsApp: qualquer link com data-wpp="mensagem" vira um link wa.me com a mensagem pronta.
@@ -52,7 +15,6 @@ function registrarConversao(tipo) {
       el.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(texto);
       el.target = '_blank';
       el.rel = 'noopener';
-      el.addEventListener('click', function () { registrarConversao('whatsapp'); });
     } else {
       el.addEventListener('click', function (e) {
         e.preventDefault();
@@ -121,7 +83,6 @@ function registrarConversao(tipo) {
   const naClinica = document.body.dataset.pagina === 'clinicas';
   let abrirQuandoPronto = false, carregando = false;
   function irParaWhatsApp() {
-    registrarConversao('whatsapp');
     window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('Olá! Quero testar a IAna, a recepcionista de IA para clínicas.'), '_blank', 'noopener');
   }
   function carregarChat() {
@@ -140,15 +101,6 @@ function registrarConversao(tipo) {
   window.addEventListener('chatwoot:ready', function () {
     document.body.classList.add('chat-pronto');
     if (abrirQuandoPronto) { abrirQuandoPronto = false; window.$chatwoot.toggle('open'); }
-    // Link com ?demo=1 (ex.: sitelink "Teste a IAna" do anúncio) já abre a conversa
-    if (/[?&]demo=1\b/.test(location.search) && !sessionStorageGet('demo-auto')) {
-      sessionStorageSet('demo-auto', '1'); window.$chatwoot.toggle('open');
-    }
-  });
-  // "Testou a IAna" = o visitante mandou a primeira mensagem na demo (message_type 0 = enviada pelo visitante)
-  window.addEventListener('chatwoot:on-message', function (e) {
-    const m = e && e.detail;
-    if (m && (m.message_type === 0 || m.message_type === 'incoming')) registrarConversao('demo');
   });
   function abrirChat() {
     esconderConvite();
