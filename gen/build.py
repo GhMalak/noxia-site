@@ -195,15 +195,17 @@ faz = [
 ]
 faz_html = ''.join(f'<div class="item"><span class="item-icone">{icone(ICONES[i])}</span><div><h3>{t}</h3><p>{d}</p></div></div>' for i, t, d in faz)
 pacotes = [
- {'nome':'Recepção','para':'Para parar de perder mensagem fora do horário.','preco':'<div class="preco">R$ 397 <small>/mês</small></div><span class="preco-a">+ implantação única de R$ 997</span>','botao':'Quero o Recepção',
+ {'nome':'Recepção','para':'Para parar de perder mensagem fora do horário.','preco':'<span class="conv">até 500 conversas/mês</span><span class="a-partir">a partir de</span><div class="preco">R$ 397 <small>/mês</small></div><span class="preco-a">+ implantação a partir de R$&nbsp;997</span>','botao':'Quero o Recepção',
   'itens':['Atendimento 24 h no WhatsApp','Respostas com as informações da clínica','Painel para a equipe assumir as conversas','Ajustes mensais nas respostas']},
- {'nome':'Agenda','destaque':True,'para':'Para encher a agenda sem ocupar a recepção.','preco':'<div class="preco">R$ 597 <small>/mês</small></div><span class="preco-a">+ implantação única de R$ 1.497</span>','botao':'Quero o Agenda',
+ {'nome':'Agenda','destaque':True,'para':'Para encher a agenda sem ocupar a recepção.','preco':'<span class="conv">até 1.000 conversas/mês</span><span class="a-partir">a partir de</span><div class="preco">R$ 597 <small>/mês</small></div><span class="preco-a">+ implantação a partir de R$&nbsp;1.497</span>','botao':'Quero o Agenda',
   'itens':['Tudo do Recepção','Agendamento integrado à sua agenda','Confirmação e lembrete automáticos','Relatório semanal de atendimentos']},
- {'nome':'Completo','para':'Para clínicas com mais de um profissional.','preco':'<div class="preco">R$ 897 <small>/mês</small></div><span class="preco-a">+ implantação única de R$ 1.997</span>','botao':'Quero o Completo',
+ {'nome':'Completo','para':'Para clínicas com várias agendas e especialidades.','preco':'<span class="conv">até 2.000 conversas/mês</span><span class="a-partir">a partir de</span><div class="preco">R$ 897 <small>/mês</small></div><span class="preco-a">+ implantação a partir de R$&nbsp;1.997</span>','botao':'Quero o Completo',
   'itens':['Tudo do Agenda','Várias agendas e especialidades','Retomada de orçamentos e retornos','Suporte prioritário']},
+ {'nome':'Empresarial','para':'Para clínicas com bastante movimento.','preco':'<span class="conv">até 3.000 conversas/mês</span><span class="a-partir">a partir de</span><div class="preco">R$ 1.997 <small>/mês</small></div><span class="preco-a">+ implantação a partir de R$&nbsp;2.997</span>','botao':'Quero o Empresarial',
+  'itens':['Tudo do Completo','Integração com o sistema de gestão da clínica','Relatório mensal de atendimentos','Suporte prioritário']},
 ]
 faq_cli = [
- ('Substitui a minha recepcionista?','Não. Tira dela o repetitivo e o fora de horário. Ela continua no painel e assume quando quiser.'),
+ ('Como a IAna ajuda a minha equipe?','Ela responde na hora, cuida das perguntas repetidas e do fora de horário e deixa cada conversa organizada no painel, com o histórico do paciente. A equipe resolve tudo mais rápido e assume qualquer conversa quando quiser.'),
  ('A IA dá orientação de saúde?','Não. Ela informa sobre a clínica e agenda. Qualquer pergunta clínica é passada para a sua equipe.'),
  ('Funciona no número que a clínica já usa?','Na maioria dos casos, sim. Na conversa inicial vemos o melhor caminho para o seu número.'),
  ('Funciona com a minha agenda?','Integramos com o Google Agenda e avaliamos o seu sistema de gestão na conversa inicial.'),
@@ -265,8 +267,9 @@ clinicas = head('NoxIA para clínicas · Recepção no WhatsApp com IA', 'Sua cl
 
 <section id="pacotes" class="secao wrap">
 <h2 class="secao-titulo">Pacotes</h2>
-<p class="secao-sub">Implantação única e mensalidade, com contrato simples. Sem taxa por mensagem e sem fidelidade longa.</p>
+<p class="secao-sub">Implantação única e mensalidade, em contrato simples. O pacote acompanha o volume de conversas da clínica.</p>
 {planos_html(pacotes, ' para a minha clínica')}
+<div class="sob-medida"><div><span class="conv">acima de 3.000 conversas/mês</span><h3>Clínicas maiores e redes</h3><p>Para mais de 3.000 conversas por mês ou várias unidades, o valor é calculado pela demanda: volume de conversas, número de unidades e integrações com o seu sistema. Fazemos a proposta depois de uma conversa de 20 minutos.</p><p class="nota-conv">Cada paciente diferente que escreve no mês conta como uma conversa.</p></div><a class="btn btn-amarelo" href="#" data-wpp="Olá! Minha clínica tem mais de 3.000 conversas por mês e quero uma proposta da NoxIA.">Pedir proposta sob medida</a></div>
 </section>
 
 <section class="wrap" style="padding-bottom:40px">
