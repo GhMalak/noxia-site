@@ -525,3 +525,7 @@ body[data-pagina="clinicas"] .wpp-flutuante{right:auto;left:20px}
 #seg-escritorio:checked~.chat-escritorio{display:block}#seg-escritorio:checked~.segs-abas label[for=seg-escritorio]{background:var(--amarelo);color:var(--noite);box-shadow:none}#seg-escritorio:focus-visible~.segs-abas label[for=seg-escritorio]{outline:3px solid var(--amarelo);outline-offset:2px}
 #seg-bemestar:checked~.chat-bemestar{display:block}#seg-bemestar:checked~.segs-abas label[for=seg-bemestar]{background:var(--amarelo);color:var(--noite);box-shadow:none}#seg-bemestar:focus-visible~.segs-abas label[for=seg-bemestar]{outline:3px solid var(--amarelo);outline-offset:2px}
 #seg-pet:checked~.chat-pet{display:block}#seg-pet:checked~.segs-abas label[for=seg-pet]{background:var(--amarelo);color:var(--noite);box-shadow:none}#seg-pet:focus-visible~.segs-abas label[for=seg-pet]{outline:3px solid var(--amarelo);outline-offset:2px}
+.outros-neg{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+.outros-neg>div{flex:1 1 420px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips span{background:var(--branco);border-radius:99px;padding:7px 14px;font-weight:700;font-size:14px;color:var(--noite)}

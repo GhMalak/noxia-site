@@ -140,7 +140,7 @@ inicio = head('NoxIA · Atendimento e vendas com IA', 'IA que atende seus client
 <h2 id="escolha-titulo">Qual é o seu negócio?</h2>
 <div class="opcoes" role="radiogroup" aria-label="Tipo de negócio">
 <label for="meio-cli">Clínica ou consultório</label>
-<label for="meio-neg">Outro negócio com agenda</label>
+<label for="meio-neg">Outros negócios com agenda</label>
 <label for="meio-on">Tráfego digital</label>
 </div>
 <p class="escolha-dica">Toque em uma opção para ver como a NoxIA funciona para você.</p>
@@ -385,6 +385,14 @@ clinicas = head('NoxIA para clínicas · IAna no WhatsApp e painel completo', 'A
 <p class="nota-secao">A clínica continua com o mesmo número de WhatsApp.</p>
 </section>
 
+<section class="wrap" style="padding-top:20px">
+<div class="faixa faixa-lilas outros-neg">
+<div><h2>Não é clínica? A IAna também atende outros negócios com agenda.</h2><p style="color:#2E2140">O mesmo sistema, configurado com os serviços, profissionais e regras de cada negócio.</p>
+<div class="chips"><span>Salões e estética</span><span>Escritórios</span><span>Academias e estúdios</span><span>Pet shops</span></div></div>
+<a class="btn btn-noite" href="/secretaria">Ver exemplos {SETA}</a>
+</div>
+</section>
+
 <section id="duvidas" class="secao wrap">
 <h2 class="secao-titulo" style="margin-bottom:12px">Antes de chamar.</h2>
 {faq_html(faq_cli)}
@@ -493,7 +501,7 @@ secretaria = head('NoxIA · Secretária com IA no WhatsApp para negócios com ag
 {nav('secretária com IA', '', [('O que faz','#faz'),('Painel','#painel'),('Para quem','#para-quem'),('Dúvidas','#duvidas'),('Para clínicas','/clinicas')])}
 <section class="wrap hero hero-grid">
 <div>
-<p class="selo"><i></i>Secretária com IA para negócios com agenda</p>
+<p class="selo"><i></i>Feita para clínicas, pronta para outros negócios</p>
 <h1>Sua secretária no WhatsApp. Atende, agenda e cobra, até de madrugada.</h1>
 <p class="lead">A IAna responde seus clientes na hora, marca e confirma horários e manda o Pix. A equipe acompanha tudo num painel só: conversas, agenda, clientes e financeiro.</p>
 <div class="acoes"><a class="btn btn-amarelo" href="#" data-wpp="Olá! Quero ver a secretária com IA da NoxIA funcionando no meu negócio.">{WPP} Quero ver no meu negócio</a><a class="btn btn-contorno" href="#painel">Ver o painel</a></div>
@@ -506,7 +514,7 @@ secretaria = head('NoxIA · Secretária com IA no WhatsApp para negócios com ag
 <main>
 <section id="para-quem" class="secao wrap" style="padding-bottom:40px">
 <h2 class="secao-titulo">Para quem atende com horário marcado.</h2>
-<p class="secao-sub">O mesmo sistema, configurado com os serviços, profissionais, horários e regras do seu negócio.</p>
+<p class="secao-sub">A NoxIA nasceu para clínicas. O mesmo sistema se adapta a outros negócios com agenda, configurado com os seus serviços, profissionais, horários e regras.</p>
 <div class="seg-cards">{para_quem_html}</div>
 </section>
 
