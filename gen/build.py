@@ -104,7 +104,7 @@ def cta_mascote(titulo, texto, botao, balao='Oi! Posso ajudar?'):
 </div>
 </section>'''
 
-LINKS_GERAIS = [('Para clínicas', '/clinicas'), ('Secretária com IA', '/secretaria'), ('Para quem vende online', '/agentes'), ('Contato', '#contato')]
+LINKS_GERAIS = [('Para clínicas', '/clinicas'), ('Secretária com IA', '/secretaria'), ('Tráfego digital', '/#servicos'), ('Contato', '#contato')]
 
 # ---------------- INÍCIO ----------------
 CEU_SEM_LUA = CEU.replace('<img class="lua-img" src="/assets/logo/noxia-lua.webp" alt="">','')
@@ -135,13 +135,11 @@ inicio = head('NoxIA · Atendimento e vendas com IA', 'IA que atende seus client
 <div class="escolha-caixa">
 <input type="radio" name="meio" id="meio-cli" class="sr">
 <input type="radio" name="meio" id="meio-neg" class="sr">
-<input type="radio" name="meio" id="meio-on" class="sr">
 <div class="escolha-topo">
 <h2 id="escolha-titulo">Qual é o seu negócio?</h2>
 <div class="opcoes" role="radiogroup" aria-label="Tipo de negócio">
 <label for="meio-cli">Clínica ou consultório</label>
 <label for="meio-neg">Outros negócios com agenda</label>
-<label for="meio-on">Tráfego digital</label>
 </div>
 <p class="escolha-dica">Toque em uma opção para ver como a NoxIA funciona para você.</p>
 </div>
@@ -182,20 +180,17 @@ inicio = head('NoxIA · Atendimento e vendas com IA', 'IA que atende seus client
 <div class="msg msg-ia">Prontinho, Júlia! Sábado, 6/12, às 10h. Te lembro na véspera.<time>23:13</time></div>
 </div>
 </div>
-<div class="painel painel-on">
-<div>
-<h3>Um time de agentes cuidando do seu tráfego e das suas vendas.</h3>
-<ul class="lista-check">
-<li>{CHECK}<span><b>Lucro real de cada campanha</b> do Google Ads, todo dia às 8h.</span></li>
-<li>{CHECK}<span><b>Alerta na hora</b> quando o site cai ou uma campanha gasta sem vender.</span></li>
-<li>{CHECK}<span><b>Do nicho ao produto:</b> pesquisa o nicho e cria ebook, site e vídeo.</span></li>
-</ul>
-<p class="preco-linha">A partir de <b>R$ 147/mês</b> · nada muda na sua verba sem o seu OK</p>
-<a class="btn btn-roxo" href="/agentes">Ver o time de agentes {SETA}</a>
-</div>
-<div class="mini-fone" aria-hidden="true"><img src="/assets/prova/relatorio2.webp" alt="" width="600" height="1228" loading="lazy"></div>
 </div>
 </div>
+</section>
+
+<section id="servicos" class="secao wrap" style="padding-top:40px">
+<h2 class="secao-titulo">Outros serviços: tráfego digital.</h2>
+<p class="secao-sub">Para quem vende online: agentes de IA que cuidam do tráfego, criam os produtos e alimentam o Instagram, tudo pelo Telegram.</p>
+<div class="servicos">
+<article class="servico"><span class="item-icone">{icone('<path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/>')}</span><h3>Agentes de tráfego</h3><p>Lucro real de cada campanha às 8h, alerta quando uma campanha gasta sem vender e sugestão de verba que só muda com o seu OK.</p><p class="servico-preco">A partir de <b>R$ 147/mês</b></p><a class="link-seta" href="/agentes">Ver os agentes →</a></article>
+<article class="servico"><span class="item-icone">{icone('<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>')}</span><h3>Bots de criação</h3><p>Pesquisam o nicho e criam ebook, landing page e vídeo de anúncio, entregues no seu Telegram.</p><a class="link-seta" href="/agentes#fluxo">Ver funcionando →</a></article>
+<article class="servico"><span class="item-icone">{icone('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>')}</span><h3>Bot de Instagram</h3><p>Cria os posts, legendas e carrosséis do seu perfil. Você aprova cada um pelo Telegram antes de publicar.</p><a class="link-seta" href="#" data-wpp="Olá! Quero saber mais sobre o bot de Instagram da NoxIA.">Quero saber mais →</a></article>
 </div>
 </section>
 
