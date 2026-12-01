@@ -69,7 +69,7 @@ BALAO = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="cur
 
 RODAPE = f'''<footer class="rodape"><div class="wrap">
 <div><span class="marca-nome">Nox<span style="color:#FFD54A">IA</span></span><p style="margin-top:6px">NoxIA é uma marca da GM Ventures LTDA · CNPJ 68.642.773/0001-05</p><p>© <span data-ano>2026</span> · Brasília/DF</p></div>
-<div class="links"><a href="/clinicas">Para clínicas</a><a href="/agentes">Para quem vende online</a><a href="/privacidade">Privacidade</a><a href="#" data-wpp="Olá! Vim pelo site da NoxIA.">Contato</a><a class="link-insta" href="https://www.instagram.com/n0x_ia/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@n0x_ia</a></div>
+<div class="links"><a href="/clinicas">Para clínicas</a><a href="/secretaria">Secretária com IA</a><a href="/agentes">Para quem vende online</a><a href="/privacidade">Privacidade</a><a href="#" data-wpp="Olá! Vim pelo site da NoxIA.">Contato</a><a class="link-insta" href="https://www.instagram.com/n0x_ia/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@n0x_ia</a></div>
 </div></footer>
 <a class="wpp-flutuante" href="#" data-wpp="Olá! Vim pelo site da NoxIA." aria-label="Falar no WhatsApp">{WPP}</a>
 <script src="/assets/site.js"></script>
@@ -104,7 +104,7 @@ def cta_mascote(titulo, texto, botao, balao='Oi! Posso ajudar?'):
 </div>
 </section>'''
 
-LINKS_GERAIS = [('Para clínicas', '/clinicas'), ('Para quem vende online', '/agentes'), ('Contato', '#contato')]
+LINKS_GERAIS = [('Para clínicas', '/clinicas'), ('Secretária com IA', '/secretaria'), ('Para quem vende online', '/agentes'), ('Contato', '#contato')]
 
 # ---------------- INÍCIO ----------------
 CEU_SEM_LUA = CEU.replace('<img class="lua-img" src="/assets/logo/noxia-lua.webp" alt="">','')
@@ -134,11 +134,13 @@ inicio = head('NoxIA · Atendimento e vendas com IA', 'IA que atende seus client
 <section id="solucoes" class="wrap escolha" aria-labelledby="escolha-titulo">
 <div class="escolha-caixa">
 <input type="radio" name="meio" id="meio-cli" class="sr">
+<input type="radio" name="meio" id="meio-neg" class="sr">
 <input type="radio" name="meio" id="meio-on" class="sr">
 <div class="escolha-topo">
 <h2 id="escolha-titulo">Qual é o seu negócio?</h2>
 <div class="opcoes" role="radiogroup" aria-label="Tipo de negócio">
 <label for="meio-cli">Clínica ou consultório</label>
+<label for="meio-neg">Outro negócio com agenda</label>
 <label for="meio-on">Tráfego digital</label>
 </div>
 <p class="escolha-dica">Toque em uma opção para ver como a NoxIA funciona para você.</p>
@@ -160,6 +162,24 @@ inicio = head('NoxIA · Atendimento e vendas com IA', 'IA que atende seus client
 <div class="msg msg-ia">Atendemos sim, das 8h às 12h. Quer marcar uma avaliação?<time>23:47</time></div>
 <div class="msg msg-paciente">Quero, dia 6 às 9h<time>23:48</time></div>
 <div class="msg msg-ia">Prontinho, Mariana! Sábado, 6/12, às 9h. Te lembro na véspera.<time>23:48</time></div>
+</div>
+</div>
+<div class="painel painel-neg">
+<div>
+<h3>Uma secretária no WhatsApp para o seu negócio.</h3>
+<ul class="lista-check">
+<li>{CHECK}<span><b>Salões, escritórios, estúdios e pet shops:</b> responde, agenda e confirma na hora.</span></li>
+<li>{CHECK}<span><b>Manda o Pix e guarda o comprovante</b> para a equipe conferir.</span></li>
+<li>{CHECK}<span><b>Conversas, agenda, clientes e financeiro</b> num painel só.</span></li>
+</ul>
+<p class="preco-linha">Proposta sob medida para o seu negócio</p>
+<a class="btn btn-roxo" href="/secretaria">Ver a secretária com IA {SETA}</a>
+</div>
+<div class="mini-chat" aria-hidden="true">
+<div class="msg msg-paciente">Oi! Tem horário pra corte sábado?<time>23:12</time></div>
+<div class="msg msg-ia">Tenho sábado às 10h ou às 14h30 com a Carla. Qual prefere?<time>23:12</time></div>
+<div class="msg msg-paciente">10h<time>23:13</time></div>
+<div class="msg msg-ia">Prontinho, Júlia! Sábado, 6/12, às 10h. Te lembro na véspera.<time>23:13</time></div>
 </div>
 </div>
 <div class="painel painel-on">
@@ -374,6 +394,170 @@ clinicas = head('NoxIA para clínicas · IAna no WhatsApp e painel completo', 'A
 </main>
 ''' + RODAPE
 
+# ---------------- SECRETÁRIA (outros negócios) ----------------
+ICONES.update({
+  'tesoura': '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.6 7.6L20 18M8.6 16.4L20 6"/>',
+  'pasta': '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  'pulso': '<path d="M3 12h4l2-5 4 10 2-5h6"/>',
+  'pata': '<circle cx="7" cy="9" r="1.8"/><circle cx="11" cy="6" r="1.8"/><circle cx="15" cy="6" r="1.8"/><circle cx="18" cy="10" r="1.8"/><path d="M8 17c0-2.5 2-4.5 4-4.5s4.5 2 4.5 4.5c0 1.5-1.2 2.5-2.5 2.5-1 0-1.4-.5-2-.5s-1 .5-2 .5c-1.3 0-2-1-2-2.5z"/>',
+  'cruz': '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/>',
+})
+
+conversas_seg = [
+ ('beleza', 'Beleza', 'Studio Bela', [
+   ('p','Oi! Tem horário pra corte e escova no sábado?','23:12'),
+   ('ia','Oi! Tenho sábado às 10h ou às 14h30 com a Carla. Qual prefere?','23:12'),
+   ('p','10h','23:13'),
+   ('ia','Prontinho, Júlia! Corte e escova no sábado, 6/12, às 10h. Te lembro na véspera por aqui 💜','23:13')]),
+ ('escritorio', 'Escritório', 'Escritório Lima', [
+   ('p','Boa noite, preciso de uma consulta sobre divórcio','22:40'),
+   ('ia','Boa noite! Posso marcar uma primeira conversa com a Dra. Renata: terça às 9h ou quarta às 15h, online ou no escritório.','22:40'),
+   ('p','Quarta às 15h, online','22:41'),
+   ('ia','Agendado! Quarta, 10/12, às 15h, por videochamada. Já te mando o link e a lista de documentos.','22:41')]),
+ ('bemestar', 'Bem-estar', 'Studio Movimento', [
+   ('p','Vocês têm aula experimental de pilates?','21:05'),
+   ('ia','Temos sim! Amanhã às 7h ou às 18h. Quer que eu reserve?','21:05'),
+   ('p','18h, por favor','21:06'),
+   ('ia','Reservado, Marcos! Aula experimental amanhã às 18h. Venha com roupa confortável 😊','21:06')]),
+ ('pet', 'Pet', 'Pet Feliz', [
+   ('p','Quero marcar banho e tosa pro Thor, porte médio','20:31'),
+   ('ia','Oi! Para porte médio fica R$ 85. Tenho sexta às 9h ou às 14h.','20:31'),
+   ('p','9h','20:32'),
+   ('ia','Prontinho! Thor agendado na sexta, 5/12, às 9h. Te aviso aqui quando ele estiver pronto 🐶','20:32')]),
+]
+seg_in = ''.join(f'<input type="radio" name="seg" id="seg-{k}" class="sr"{" checked" if n == 0 else ""}>' for n, (k, *_r) in enumerate(conversas_seg))
+seg_lb = ''.join(f'<label for="seg-{k}">{nome}</label>' for k, nome, *_r in conversas_seg)
+seg_ch = ''.join(f'''<div class="chat chat-seg chat-{k}"><div class="chat-topo"><img class="chat-avatar" src="/assets/logo/noxia-lua-icone.png" alt="" width="36" height="36"><div><b>{negocio}</b><small>IAna · online agora</small></div></div>
+<div class="chat-corpo">{''.join(f'<div class="msg msg-{"paciente" if w == "p" else "ia"}">{t}<time>{h}</time></div>' for w, t, h in msgs)}</div>
+<div class="chat-rodape">Exemplo de conversa. Negócio fictício.</div></div>''' for k, nome, negocio, msgs in conversas_seg)
+demo_seg = f'<div class="segs">{seg_in}<div class="segs-abas" role="tablist" aria-label="Escolha um tipo de negócio">{seg_lb}</div>{seg_ch}</div>'
+
+para_quem = [
+ ('cruz','Clínicas e consultórios','Pacientes, prontuário, convênio e recepção presencial, na versão feita para a saúde.', '<a class="link-seta" href="/clinicas">Ver a versão para clínicas →</a>'),
+ ('tesoura','Beleza e estética','Salões, barbearias, estética e manicure: horários por profissional, pacotes e lembretes.', ''),
+ ('pasta','Escritórios','Advogados, contadores e consultores: triagem, primeira consulta e lista de documentos.', ''),
+ ('pulso','Bem-estar','Academias, pilates, estúdios e personal: aula experimental, turmas e planos.', ''),
+ ('pata','Pet','Pet shops, banho e tosa e veterinários: porte, serviços e aviso de pronto.', ''),
+]
+para_quem_html = ''.join(f'<div class="seg-card"><span class="item-icone">{icone(ICONES[i])}</span><h3>{t}</h3><p>{d}</p>{l}</div>' for i, t, d, l in para_quem)
+
+faz_sec = [
+ ('agenda','Agenda','Marca, confirma, remarca e cancela, respeitando os horários e bloqueios de cada profissional.'),
+ ('balao','Dúvidas na hora','Preços, serviços, endereço e horário de funcionamento, com as respostas que você aprovar.'),
+ ('lista','Lista de espera','Quando alguém desmarca, oferece o horário para quem esperava, uma pessoa por vez.'),
+ ('ficha','Cadastro','Pega nome, contato e os dados que o seu negócio precisa, direto na conversa.'),
+ ('pix','Pix e comprovante','Manda o Pix com o valor certo e guarda o comprovante para a equipe conferir.'),
+ ('escudo','Chama a equipe','Reclamação, negociação ou caso fora do padrão vão direto para uma pessoa, com o resumo da conversa.'),
+]
+faz_sec_html = ''.join(f'<div class="item"><span class="item-icone">{icone(ICONES[i])}</span><div><h3>{t}</h3><p>{d}</p></div></div>' for i, t, d in faz_sec)
+
+telas_sec = [
+ ('inicio','Início','O dia do seu negócio numa tela só.',
+  ['Conversas que precisam da equipe e próximos horários', 'Resumo da semana: novos clientes, comparecimento e recebido', 'Leitura da IA com a ação da semana']),
+ ('conversas','Conversas','Quando precisa de alguém, a equipe assume com um clique.',
+  ['A conversa chega com um resumo do que o cliente quer', 'A IA do painel sugere a resposta; a equipe revisa e envia', 'Ao terminar, a conversa volta para a IAna']),
+ ('agenda','Agenda','Cada profissional com a sua agenda. A equipe vendo tudo.',
+  ['Horários, intervalos e bloqueios de cada profissional', 'Quem atende bloqueia a própria agenda e a equipe vê na hora', 'Agenda própria da NoxIA ou Google Agenda']),
+ ('pacientes','Clientes','Cada contato do WhatsApp entra no funil e anda sozinho.',
+  ['Novo contato, em conversa, agendado, compareceu e retorno', 'Origem de cada cliente: Instagram, Google, indicação ou site', 'Taxa de agendamento e de comparecimento do mês']),
+ ('financeiro','Financeiro','O que cada cliente pagou, como pagou e o que falta.',
+  ['Valor, forma de pagamento e parcelas em cada atendimento', 'Pacotes e parcelas a receber, com lembrete automático', 'Faturamento por semana, profissional e origem, só para o dono']),
+ ('ia','IAna no controle','Você decide o que a IAna faz sozinha.',
+  ['Liga e desliga cada automação', 'Vê cada mensagem enviada e cancela as que estão na fila', 'Acompanha a nota dos clientes e os comprovantes para conferir']),
+ ('equipe','Equipe','Cada pessoa entra com o próprio acesso.',
+  ['Login individual, com e-mail e senha', 'Atendente ou dono: cada um vê só o que precisa', 'Quem sai é desativado e perde o acesso na hora']),
+]
+_in = ''.join(f'<input type="radio" name="tela" id="tela-{k}" class="sr"{" checked" if n == 0 else ""}>' for n, (k, *_r) in enumerate(telas_sec))
+_lb = ''.join(f'<label for="tela-{k}">{nome}</label>' for k, nome, *_r in telas_sec)
+_pn = ''.join(f'''<div class="tela-painel tela-{k}"><div class="tela-texto"><h3>{titulo}</h3><ul class="lista-check">{''.join(f'<li>{CHECK}<span>{i}</span></li>' for i in itens)}</ul></div>
+<figure class="tela-janela"><div class="janela-barra"><i></i><i></i><i></i><span>painel.noxia.com.br</span></div><img src="/assets/painel/{k}.webp" alt="Tela {nome} do painel NoxIA, com dados de demonstração" loading="lazy" width="1440" height="900"></figure></div>''' for k, nome, titulo, itens in telas_sec)
+painel_sec_html = f'<div class="telas">{_in}<div class="telas-abas" role="tablist" aria-label="Telas do painel">{_lb}</div><div class="telas-paineis">{_pn}</div></div>'
+
+auto_sec = [
+ ('Na véspera','Lembrete com confirmação'), ('No dia','Horário, profissional e endereço'), ('Vaga aberta','Oferta para a lista de espera'),
+ ('Depois de uma falta','Pergunta se está tudo bem e oferece novo horário'), ('Parcela e orçamento','Lembrete de vencimento e orçamento sem resposta'), ('Retorno e pesquisa','Convite para voltar e nota de 0 a 10'),
+]
+auto_sec_html = ''.join(f'<div class="auto"><span>{q}</span><b>{o}</b></div>' for q, o in auto_sec)
+
+faq_sec = [
+ ('Funciona para o meu tipo de negócio?','Se você atende com horário marcado e conversa com clientes pelo WhatsApp, quase sempre sim. Na conversa de 20 minutos vemos os seus serviços, profissionais e regras e mostramos como fica.'),
+ ('A IAna se passa por pessoa?','Não. Ela se apresenta como assistente virtual do seu negócio e chama a equipe sempre que o cliente precisa de uma pessoa.'),
+ ('Preciso trocar de número?','Não. O seu negócio continua com o mesmo número de WhatsApp.'),
+ ('Funciona com a minha agenda?','Você pode usar a agenda própria da NoxIA ou o Google Agenda, com horários e bloqueios de cada profissional.'),
+ ('Preciso instalar alguma coisa?','Não. O painel abre no navegador, no computador ou no celular, e cada pessoa da equipe entra com o próprio login.'),
+ ('E os dados dos meus clientes?','Ficam em servidor dedicado, com acesso por perfil, login em duas etapas para quem administra, cópia de segurança diária e contrato de tratamento de dados conforme a LGPD.'),
+]
+
+secretaria = head('NoxIA · Secretária com IA no WhatsApp para negócios com agenda', 'A IAna atende seus clientes no WhatsApp, agenda, confirma e cobra, e a equipe acompanha tudo num painel. Para salões, escritórios, estúdios, pet shops e clínicas.', 'secretaria') + f'''
+<header class="topo">{CEU}
+{nav('secretária com IA', '', [('O que faz','#faz'),('Painel','#painel'),('Para quem','#para-quem'),('Dúvidas','#duvidas'),('Para clínicas','/clinicas')])}
+<section class="wrap hero hero-grid">
+<div>
+<p class="selo"><i></i>Secretária com IA para negócios com agenda</p>
+<h1>Sua secretária no WhatsApp. Atende, agenda e cobra, até de madrugada.</h1>
+<p class="lead">A IAna responde seus clientes na hora, marca e confirma horários e manda o Pix. A equipe acompanha tudo num painel só: conversas, agenda, clientes e financeiro.</p>
+<div class="acoes"><a class="btn btn-amarelo" href="#" data-wpp="Olá! Quero ver a secretária com IA da NoxIA funcionando no meu negócio.">{WPP} Quero ver no meu negócio</a><a class="btn btn-contorno" href="#painel">Ver o painel</a></div>
+<p class="demo-dica">Toque nos tipos de negócio ao lado para ver a IAna em ação.</p>
+</div>
+{demo_seg}
+</section>
+</header>
+
+<main>
+<section id="para-quem" class="secao wrap" style="padding-bottom:40px">
+<h2 class="secao-titulo">Para quem atende com horário marcado.</h2>
+<p class="secao-sub">O mesmo sistema, configurado com os serviços, profissionais, horários e regras do seu negócio.</p>
+<div class="seg-cards">{para_quem_html}</div>
+</section>
+
+<section id="faz" class="secao wrap" style="padding-top:60px">
+<h2 class="secao-titulo">O que a sua secretária faz pelo WhatsApp, a IAna faz também.</h2>
+<div class="grade-2">{faz_sec_html}</div>
+<p class="nota-secao">Entende áudio, se apresenta como assistente virtual e chama a equipe quando precisa.</p>
+</section>
+
+<section id="painel" class="secao-painel">
+<div class="wrap">
+<h2 class="secao-titulo">Um painel para a equipe acompanhar tudo.</h2>
+<p class="secao-sub">O que a IAna faz aparece na hora para a equipe. O que a equipe muda, a IAna já sabe. Toque em cada tela.</p>
+{painel_sec_html}
+<p class="nota-secao">Telas reais do painel na versão para clínicas, com dados de demonstração. Na implantação, configuramos tudo com os serviços, profissionais e regras do seu negócio.</p>
+</div>
+</section>
+
+<section class="secao wrap">
+<h2 class="secao-titulo">Mensagens que a IAna manda sozinha, na hora certa.</h2>
+<div class="autos">{auto_sec_html}</div>
+<p class="nota-secao">Só das 8h às 20h, no máximo duas por dia para cada cliente, nunca para quem pediu para não receber e nunca em massa.</p>
+</section>
+
+<section class="wrap" style="padding-bottom:40px">
+<h2 class="secao-titulo">Do primeiro contato ao ar.</h2>
+<ol class="passos passos-4">
+<li><h3>Levantamento</h3><p>Entendemos serviços, valores, profissionais, horários e regras do seu negócio.</p></li>
+<li><h3>Configuração</h3><p>Montamos as respostas, a agenda e os acessos da equipe. Você revisa.</p></li>
+<li><h3>7 dias de testes</h3><p>A equipe testa tudo antes de abrir para os clientes, e ajustamos o que precisar.</p></li>
+<li><h3>No ar</h3><p>WhatsApp ligado, equipe treinada e acompanhamento de perto nas primeiras semanas.</p></li>
+</ol>
+<p class="nota-secao">O seu negócio continua com o mesmo número de WhatsApp.</p>
+</section>
+
+<section class="wrap">
+<div class="faixa faixa-noite faixa-flex">
+<div><h2>Quanto custa para o meu negócio?</h2><p>O valor depende do número de profissionais, do volume de conversas e do que a IAna vai fazer. Em uma conversa de 20 minutos montamos a proposta para você.</p></div>
+<a class="btn btn-amarelo" href="#" data-wpp="Olá! Quero uma proposta da secretária com IA da NoxIA para o meu negócio.">Pedir proposta</a>
+</div>
+</section>
+
+<section id="duvidas" class="secao wrap">
+<h2 class="secao-titulo" style="margin-bottom:12px">Antes de chamar.</h2>
+{faq_html(faq_sec)}
+</section>
+
+{cta_mascote('Hoje à noite, quem vai responder os seus clientes?', 'Conte como o seu negócio atende hoje. Em 20 minutos mostramos a IAna funcionando com os seus serviços.', f'<a class="btn btn-amarelo" href="#" data-wpp="Olá! Quero agendar uma demonstração da secretária com IA da NoxIA.">{WPP} Agendar uma demonstração</a>', 'Eu respondo às 3h!')}
+</main>
+''' + RODAPE
+
 # ---------------- AGENTES ----------------
 agentes_lista = [
  ('Financeiro','Essencial','Cruza os Pix do WhatsApp com o Google Ads e mostra gasto, vendas, lucro e ROAS de cada campanha, todo dia às 8h.'),
@@ -523,6 +707,6 @@ privacidade = head('Política de privacidade · NoxIA', 'Como a NoxIA trata os d
 </main>
 ''' + RODAPE
 
-for nome, html in [('index.html', inicio), ('clinicas.html', clinicas), ('agentes.html', agentes), ('privacidade.html', privacidade)]:
+for nome, html in [('index.html', inicio), ('clinicas.html', clinicas), ('secretaria.html', secretaria), ('agentes.html', agentes), ('privacidade.html', privacidade)]:
     (RAIZ / nome).write_text(html, encoding='utf-8')
 print('ok')

@@ -501,3 +501,27 @@ body[data-pagina="clinicas"] .wpp-flutuante{right:auto;left:20px}
 @media (max-width:1000px){.cards-4{grid-template-columns:repeat(2,1fr)}.tela-painel{grid-template-columns:1fr;gap:22px}.passos-4{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:860px){.cards-3,.autos{grid-template-columns:1fr}.planos{grid-template-columns:1fr}.secao-painel{padding:70px 0}}
 @media (max-width:520px){.cards-4,.passos-4{grid-template-columns:1fr}}
+
+/* Escolha com três opções e secretária para outros negócios */
+.opcoes label[for="meio-neg"]{background:var(--noite);color:#fff}
+#meio-neg:checked ~ .escolha-topo label[for="meio-neg"]{box-shadow:0 0 0 4px #fff,0 0 0 6px var(--noite),0 14px 30px -14px rgba(22,12,43,.8)}
+#meio-neg:focus-visible ~ .escolha-topo label[for="meio-neg"]{outline:3px solid var(--noite);outline-offset:8px}
+#meio-neg:checked ~ .paineis .painel-neg{display:grid}
+#meio-neg:checked ~ .escolha-topo .escolha-dica{display:none}
+.segs{display:flex;flex-direction:column;gap:14px;min-width:0;width:100%;max-width:380px;margin-left:auto}
+.chat-seg .chat-rodape{padding-top:12px}
+.chat-seg .chat-corpo{min-height:300px}
+.segs-abas{display:flex;gap:8px;flex-wrap:wrap;position:relative;z-index:2}
+.segs-abas label{cursor:pointer;font-weight:700;font-size:14px;padding:8px 15px;border-radius:99px;color:#D8CFF5;box-shadow:inset 0 0 0 1.5px #6D5A9E;transition:background .15s,color .15s}
+.segs-abas label:hover{color:#fff}
+.chat-seg{display:none}
+.seg-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:40px}
+.seg-card{border-radius:20px;padding:24px;background:var(--branco);box-shadow:inset 0 0 0 1.5px var(--linha);display:flex;flex-direction:column;gap:10px}
+.seg-card h3{font-size:18px;line-height:1.3}
+.seg-card p{color:var(--texto-2);font-size:15px}
+.link-seta{margin-top:auto;font-weight:800;color:var(--roxo);text-decoration:none;font-size:15px}
+.seg-card:first-child{background:var(--lilas-bg);box-shadow:none}
+#seg-beleza:checked~.chat-beleza{display:block}#seg-beleza:checked~.segs-abas label[for=seg-beleza]{background:var(--amarelo);color:var(--noite);box-shadow:none}#seg-beleza:focus-visible~.segs-abas label[for=seg-beleza]{outline:3px solid var(--amarelo);outline-offset:2px}
+#seg-escritorio:checked~.chat-escritorio{display:block}#seg-escritorio:checked~.segs-abas label[for=seg-escritorio]{background:var(--amarelo);color:var(--noite);box-shadow:none}#seg-escritorio:focus-visible~.segs-abas label[for=seg-escritorio]{outline:3px solid var(--amarelo);outline-offset:2px}
+#seg-bemestar:checked~.chat-bemestar{display:block}#seg-bemestar:checked~.segs-abas label[for=seg-bemestar]{background:var(--amarelo);color:var(--noite);box-shadow:none}#seg-bemestar:focus-visible~.segs-abas label[for=seg-bemestar]{outline:3px solid var(--amarelo);outline-offset:2px}
+#seg-pet:checked~.chat-pet{display:block}#seg-pet:checked~.segs-abas label[for=seg-pet]{background:var(--amarelo);color:var(--noite);box-shadow:none}#seg-pet:focus-visible~.segs-abas label[for=seg-pet]{outline:3px solid var(--amarelo);outline-offset:2px}
