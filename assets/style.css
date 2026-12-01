@@ -483,7 +483,7 @@ body[data-pagina="clinicas"] .wpp-flutuante{right:auto;left:20px}
 .janela-barra{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#EFE9FB;font-size:12px;color:var(--texto-2)}
 .janela-barra i{width:10px;height:10px;border-radius:50%;background:#D9CFF0}
 .janela-barra span{margin-left:10px;background:var(--branco);border-radius:99px;padding:2px 12px}
-.tela-janela img{width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;object-position:left top;background:#F7F4FD}
+.tela-janela img{width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;object-position:center;background:#F7F4FD}
 #tela-inicio:checked~.telas-paineis .tela-inicio{display:grid}#tela-inicio:checked~.telas-abas label[for=tela-inicio]{background:var(--noite);color:var(--branco);box-shadow:none}#tela-inicio:focus-visible~.telas-abas label[for=tela-inicio]{outline:3px solid var(--amarelo);outline-offset:2px}
 #tela-conversas:checked~.telas-paineis .tela-conversas{display:grid}#tela-conversas:checked~.telas-abas label[for=tela-conversas]{background:var(--noite);color:var(--branco);box-shadow:none}#tela-conversas:focus-visible~.telas-abas label[for=tela-conversas]{outline:3px solid var(--amarelo);outline-offset:2px}
 #tela-recepcao:checked~.telas-paineis .tela-recepcao{display:grid}#tela-recepcao:checked~.telas-abas label[for=tela-recepcao]{background:var(--noite);color:var(--branco);box-shadow:none}#tela-recepcao:focus-visible~.telas-abas label[for=tela-recepcao]{outline:3px solid var(--amarelo);outline-offset:2px}
