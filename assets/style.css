@@ -114,7 +114,7 @@ p{margin:0}
 .faixa-noite p{color:var(--claro-2)}
 
 /* Planos */
-.planos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:44px;align-items:stretch}
+.planos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px;align-items:stretch}
 .plano{border-radius:var(--raio);padding:32px;display:flex;flex-direction:column;gap:14px;background:var(--branco);box-shadow:inset 0 0 0 1.5px var(--linha)}
 .plano-destaque{background:var(--noite);color:var(--claro);box-shadow:0 24px 50px -28px rgba(22,12,43,.7)}
 .plano .nome{font-family:var(--display);font-weight:700;font-size:23px}
@@ -122,7 +122,7 @@ p{margin:0}
 .plano .preco{font-family:var(--display);font-weight:800;font-size:36px;line-height:1}
 .plano .preco small{font-family:var(--corpo);font-weight:600;font-size:15px;opacity:.75}
 .plano .preco-a{display:block;margin-top:6px;font-size:14px;opacity:.8;font-weight:600}
-.plano ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px;flex:1}
+.plano ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px;flex:1;align-content:start}
 .plano li{display:flex;gap:10px;line-height:1.45;font-size:16px}
 .plano li svg{flex:none;width:20px;height:20px;margin-top:2px;color:var(--roxo)}
 .plano-destaque li svg{color:var(--amarelo)}
@@ -455,11 +455,49 @@ body[data-pagina="clinicas"] .wpp-flutuante{right:auto;left:20px}
 .sob-medida h3{font-size:20px;margin:0 0 6px}
 .sob-medida p{margin:0;max-width:62ch;color:#E6DEFF;line-height:1.55}
 
-.conv{display:inline-block;align-self:flex-start;font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:99px;background:#EEE8FF;color:#5B2FD6;margin-bottom:8px}
-.plano-destaque .conv{background:rgba(255,255,255,.1);color:#FFD54A}
-.sob-medida .conv{background:rgba(255,213,74,.15);color:#FFD54A}
-.nota-conv{font-size:13px;opacity:.7;margin-top:8px}
-.plano{padding:26px}
-.plano .preco{font-size:32px}
-@media (max-width:1180px){.planos{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:860px){.planos{grid-template-columns:1fr}}
+.menu .so-celular{display:none}
+@media (max-width:860px){.nav.aberto .menu .so-celular{display:block}}
+
+/* Plataforma para clínicas */
+.cards-3,.cards-4{display:grid;gap:16px;margin-top:34px}
+.cards-3{grid-template-columns:repeat(3,1fr)}
+.cards-4{grid-template-columns:repeat(4,1fr)}
+.card-noite{background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(205,187,255,.16);border-radius:18px;padding:24px}
+.card-noite .item-icone{background:rgba(255,213,74,.12);color:var(--amarelo);margin-bottom:16px}
+.card-noite h3{font-size:18px;color:var(--branco);line-height:1.3}
+.faixa .card-noite p{font-size:15px;margin-top:8px;color:var(--claro-2)}
+.selo-amarelo{display:inline-block;background:var(--amarelo);color:var(--noite);font-weight:800;font-size:13px;border-radius:99px;padding:5px 12px;margin-bottom:16px}
+.faixa p.selo-amarelo{color:var(--noite);margin-top:0}
+.nota-secao{margin-top:26px;color:var(--texto-2);font-size:15px}
+.secao-painel{background:var(--lilas-bg);padding:100px 0}
+.telas{margin-top:34px}
+.telas-abas{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.telas-abas::-webkit-scrollbar{display:none}
+.telas-abas label{flex:none;cursor:pointer;font-weight:700;font-size:15px;padding:10px 16px;border-radius:99px;background:var(--branco);box-shadow:inset 0 0 0 1.5px var(--linha);color:var(--texto-2);transition:background .15s,color .15s}
+.telas-abas label:hover{color:var(--roxo)}
+.telas-paineis{margin-top:22px}
+.tela-painel{display:none;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:36px;align-items:center}
+.tela-texto h3{font-family:var(--display);font-weight:700;font-size:clamp(22px,2.2vw,28px);line-height:1.18;letter-spacing:-.01em}
+.tela-texto .lista-check{margin-top:20px}
+.tela-janela{margin:0;border-radius:16px;overflow:hidden;background:var(--branco);box-shadow:0 30px 60px -30px rgba(22,12,43,.45),0 0 0 1px var(--linha)}
+.janela-barra{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#EFE9FB;font-size:12px;color:var(--texto-2)}
+.janela-barra i{width:10px;height:10px;border-radius:50%;background:#D9CFF0}
+.janela-barra span{margin-left:10px;background:var(--branco);border-radius:99px;padding:2px 12px}
+.tela-janela img{width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;object-position:left top;background:#F7F4FD}
+#tela-inicio:checked~.telas-paineis .tela-inicio{display:grid}#tela-inicio:checked~.telas-abas label[for=tela-inicio]{background:var(--noite);color:var(--branco);box-shadow:none}#tela-inicio:focus-visible~.telas-abas label[for=tela-inicio]{outline:3px solid var(--amarelo);outline-offset:2px}
+#tela-conversas:checked~.telas-paineis .tela-conversas{display:grid}#tela-conversas:checked~.telas-abas label[for=tela-conversas]{background:var(--noite);color:var(--branco);box-shadow:none}#tela-conversas:focus-visible~.telas-abas label[for=tela-conversas]{outline:3px solid var(--amarelo);outline-offset:2px}
+#tela-recepcao:checked~.telas-paineis .tela-recepcao{display:grid}#tela-recepcao:checked~.telas-abas label[for=tela-recepcao]{background:var(--noite);color:var(--branco);box-shadow:none}#tela-recepcao:focus-visible~.telas-abas label[for=tela-recepcao]{outline:3px solid var(--amarelo);outline-offset:2px}
+#tela-agenda:checked~.telas-paineis .tela-agenda{display:grid}#tela-agenda:checked~.telas-abas label[for=tela-agenda]{background:var(--noite);color:var(--branco);box-shadow:none}#tela-agenda:focus-visible~.telas-abas label[for=tela-agenda]{outline:3px solid var(--amarelo);outline-offset:2px}
+#tela-pacientes:checked~.telas-paineis .tela-pacientes{display:grid}#tela-pacientes:checked~.telas-abas label[for=tela-pacientes]{background:var(--noite);color:var(--branco);box-shadow:none}#tela-pacientes:focus-visible~.telas-abas label[for=tela-pacientes]{outline:3px solid var(--amarelo);outline-offset:2px}
+#tela-prontuario:checked~.telas-paineis .tela-prontuario{display:grid}#tela-prontuario:checked~.telas-abas label[for=tela-prontuario]{background:var(--noite);color:var(--branco);box-shadow:none}#tela-prontuario:focus-visible~.telas-abas label[for=tela-prontuario]{outline:3px solid var(--amarelo);outline-offset:2px}
+#tela-financeiro:checked~.telas-paineis .tela-financeiro{display:grid}#tela-financeiro:checked~.telas-abas label[for=tela-financeiro]{background:var(--noite);color:var(--branco);box-shadow:none}#tela-financeiro:focus-visible~.telas-abas label[for=tela-financeiro]{outline:3px solid var(--amarelo);outline-offset:2px}
+#tela-ia:checked~.telas-paineis .tela-ia{display:grid}#tela-ia:checked~.telas-abas label[for=tela-ia]{background:var(--noite);color:var(--branco);box-shadow:none}#tela-ia:focus-visible~.telas-abas label[for=tela-ia]{outline:3px solid var(--amarelo);outline-offset:2px}
+#tela-equipe:checked~.telas-paineis .tela-equipe{display:grid}#tela-equipe:checked~.telas-abas label[for=tela-equipe]{background:var(--noite);color:var(--branco);box-shadow:none}#tela-equipe:focus-visible~.telas-abas label[for=tela-equipe]{outline:3px solid var(--amarelo);outline-offset:2px}
+.autos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+.auto{background:var(--branco);border-radius:18px;padding:20px 22px;box-shadow:inset 0 0 0 1.5px var(--linha)}
+.auto span{display:block;color:var(--roxo);font-weight:800;font-size:14px;margin-bottom:6px}
+.auto b{font-size:17px;line-height:1.35}
+.passos-4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:1000px){.cards-4{grid-template-columns:repeat(2,1fr)}.tela-painel{grid-template-columns:1fr;gap:22px}.passos-4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:860px){.cards-3,.autos{grid-template-columns:1fr}.planos{grid-template-columns:1fr}.secao-painel{padding:70px 0}}
+@media (max-width:520px){.cards-4,.passos-4{grid-template-columns:1fr}}

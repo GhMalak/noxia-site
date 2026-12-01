@@ -56,8 +56,8 @@ def nav(sub, atual, links):
     itens = ''.join(f'<a href="{h}"{" aria-current=\"page\"" if t == atual else ""}>{t}</a>' for t, h in links)
     return f'''<div class="wrap"><nav class="nav" aria-label="Principal">
 <a class="marca" href="/"><img class="marca-icone" src="/assets/logo/noxia-lua-icone.png" alt="" width="44" height="44"><span><span class="marca-nome">Nox<span>IA</span></span><span class="marca-sub">{sub}</span></span></a>
-<div class="menu">{itens}</div>
-<div class="nav-acoes"><a class="link" href="/agentes#planos">Área do cliente</a><a class="btn btn-amarelo" href="#" data-wpp="Olá! Vim pelo site da NoxIA e quero saber mais.">Falar no WhatsApp</a></div>
+<div class="menu">{itens}<a class="so-celular" href="https://painel.noxia.com.br">Área do cliente</a></div>
+<div class="nav-acoes"><a class="link" href="https://painel.noxia.com.br">Área do cliente</a><a class="btn btn-amarelo" href="#" data-wpp="Olá! Vim pelo site da NoxIA e quero saber mais.">Falar no WhatsApp</a></div>
 <button class="menu-botao" aria-label="Abrir menu" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </nav></div>'''
 
@@ -82,7 +82,7 @@ def planos_html(planos, prefixo_btn):
     for p in planos:
         cls = 'plano plano-destaque' if p.get('destaque') else 'plano'
         btn = 'btn btn-amarelo' if p.get('destaque') else 'btn btn-roxo'
-        etiqueta = '<span class="etiqueta">Recomendado</span>' if p.get('destaque') else ''
+        etiqueta = f'<span class="etiqueta">{p.get("etiqueta", "Recomendado")}</span>' if p.get('destaque') else ''
         itens = ''.join(f'<li>{CHECK}<span>{i}</span></li>' for i in p['itens'])
         out.append(f'''<article class="{cls}">{etiqueta}<h3 class="nome">{p['nome']}</h3><p class="para">{p['para']}</p>
 <div>{p['preco']}</div><ul>{itens}</ul>
@@ -146,14 +146,14 @@ inicio = head('NoxIA · Atendimento e vendas com IA', 'IA que atende seus client
 <div class="paineis">
 <div class="painel painel-cli">
 <div>
-<h3>Recepção no WhatsApp que não deixa paciente esperando.</h3>
+<h3>A IAna no WhatsApp e um painel completo para a clínica.</h3>
 <ul class="lista-check">
-<li>{CHECK}<span><b>Responde na hora, até de madrugada:</b> horário, preço, convênio e endereço.</span></li>
-<li>{CHECK}<span><b>Marca, confirma e lembra</b> as consultas na sua agenda.</span></li>
-<li>{CHECK}<span><b>Sua equipe assume quando precisa</b>, com a conversa inteira no painel.</span></li>
+<li>{CHECK}<span><b>Responde, agenda e confirma no WhatsApp</b>, até de madrugada.</span></li>
+<li>{CHECK}<span><b>Recepção, agenda, prontuário e financeiro</b> num painel só.</span></li>
+<li>{CHECK}<span><b>A equipe assume qualquer conversa</b> com um clique.</span></li>
 </ul>
-<p class="preco-linha">A partir de <b>R$ 397/mês</b></p>
-<div class="acoes-painel"><button type="button" class="btn btn-amarelo" data-demo>{BALAO} Testar a IAna agora</button><a class="btn btn-roxo" href="/clinicas">Ver atendimento para clínicas {SETA}</a></div>
+<p class="preco-linha">A partir de <b>R$ 497/mês</b></p>
+<div class="acoes-painel"><button type="button" class="btn btn-amarelo" data-demo>{BALAO} Testar a IAna agora</button><a class="btn btn-roxo" href="/clinicas">Ver a plataforma para clínicas {SETA}</a></div>
 </div>
 <div class="mini-chat" aria-hidden="true">
 <div class="msg msg-paciente">Oi, vocês atendem sábado?<time>23:47</time></div>
@@ -185,40 +185,101 @@ inicio = head('NoxIA · Atendimento e vendas com IA', 'IA que atende seus client
 ''' + RODAPE
 
 # ---------------- CLÍNICAS ----------------
+ICONES.update({
+  'relogio': '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>',
+  'lista': '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',
+  'ficha': '<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.6-1.5 1.7-2.2 3-2.2s2.4.7 3 2.2M14 10h4M14 13.5h3"/>',
+  'pix': '<path d="M12 3l3.5 3.5L12 10 8.5 6.5zM12 14l3.5 3.5L12 21l-3.5-3.5zM3 12l3.5-3.5L10 12l-3.5 3.5zM14 12l3.5-3.5L21 12l-3.5 3.5z"/>',
+  'doc': '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14l2 2 4-4"/>',
+  'tela': '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+  'sync': '<path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 13a8 8 0 0 0 14.5 4.5L20 16"/><path d="M4 4v4h4M20 20v-4h-4"/>',
+  'pessoa': '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+  'cadeado': '<rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+})
+
+solucao = [
+ ('balao','IAna no WhatsApp','Responde, agenda, confirma, remarca, cobra e manda documentos a qualquer hora, com o jeito da sua clínica.'),
+ ('tela','Painel da clínica','Recepção, agenda de cada profissional, prontuário, financeiro e conversas, no computador ou no celular.'),
+ ('sync','Tudo conectado','O que a IAna faz aparece na hora para a equipe. O que a equipe muda, a IAna já sabe.'),
+]
+solucao_html = ''.join(f'<div class="card-noite"><span class="item-icone">{icone(ICONES[i])}</span><h3>{t}</h3><p>{d}</p></div>' for i, t, d in solucao)
+
 faz = [
- ('balao','Responde dúvidas na hora','Horários, endereço, convênios, preparo para exames e os valores que a clínica autorizar.'),
- ('agenda','Marca e remarca consultas','Consulta a agenda, oferece os horários livres e registra o agendamento.'),
- ('sino','Confirma e lembra','Manda a confirmação na véspera e libera o horário quando o paciente cancela.'),
- ('volta','Retoma quem sumiu','Volta a falar com orçamentos parados e lembra quem está no prazo de retorno.'),
- ('escudo','Separa o que é da equipe','Urgência, reclamação ou pergunta clínica vão direto para uma pessoa da clínica.'),
- ('voz','Fala do jeito da sua clínica','Tom de voz, regras e informações configurados com você antes de ir ao ar.'),
+ ('agenda','Agenda','Marca, confirma, remarca e cancela, respeitando horário e bloqueios de cada profissional.'),
+ ('relogio','“Vou chegar atrasada”','Avisa a recepção na hora e segue a tolerância de atraso da clínica.'),
+ ('lista','Lista de espera','Quando alguém desmarca, oferece o horário para quem esperava, uma pessoa por vez.'),
+ ('ficha','Cadastro completo','Pede nascimento, CPF e convênio e lê a foto da carteirinha.'),
+ ('pix','Pix e comprovante','Manda o Pix com o valor certo e guarda o comprovante para a recepção conferir.'),
+ ('doc','Documentos e exames','Envia receita e atestado em PDF depois de confirmar a identidade e guarda exames no prontuário.'),
 ]
 faz_html = ''.join(f'<div class="item"><span class="item-icone">{icone(ICONES[i])}</span><div><h3>{t}</h3><p>{d}</p></div></div>' for i, t, d in faz)
+
+telas = [
+ ('inicio','Início','Tudo o que importa hoje, numa tela só.',
+  ['Conversas que precisam da equipe e próximos horários', 'Resumo da semana: novos pacientes, comparecimento e recebido', 'Leitura da IA com a ação da semana']),
+ ('conversas','Conversas','Quando precisa de alguém, a equipe assume com um clique.',
+  ['A conversa chega com um resumo do que o paciente quer', 'A IA do painel sugere a resposta; a equipe revisa e envia', 'Ao terminar, a conversa volta para a IAna']),
+ ('recepcao','Recepção','Quem chega, quem espera e quem está sendo atendido.',
+  ['Chegada, sala de espera e chamada com um clique', 'Tela de chamada para a TV da sala de espera', 'Lista de espera, confirmações de amanhã e cadastro de quem chega']),
+ ('agenda','Agenda','Cada profissional com a sua agenda. A recepção vendo tudo.',
+  ['Horário, sala e avisos próprios de cada profissional', 'O profissional bloqueia a própria agenda e a recepção vê na hora', 'Agenda própria da NoxIA ou Google Agenda']),
+ ('pacientes','Pacientes','Cada contato do WhatsApp entra no funil e anda sozinho.',
+  ['Novo contato, em conversa, agendado, compareceu e retorno', 'Origem de cada paciente: Instagram, Google, indicação ou site', 'Taxa de agendamento e de comparecimento do mês']),
+ ('prontuario','Prontuário','Evolução, exames, receitas, atestados e laudos. Prontos para imprimir ou mandar.',
+  ['Alerta de saúde no topo da ficha', 'Receita e atestado em PDF com os dados da clínica', 'A evolução fica só com os profissionais']),
+ ('financeiro','Financeiro','O que cada paciente pagou, como pagou e o que falta.',
+  ['Valor, forma de pagamento e parcelas em cada atendimento', 'Pacotes e parcelas a receber, com lembrete automático', 'Faturamento por semana, profissional e origem, só para a dona da clínica']),
+ ('ia','IAna no controle','A dona decide o que a IAna faz sozinha.',
+  ['Liga e desliga cada automação', 'Vê cada mensagem enviada e cancela as que estão na fila', 'Acompanha a nota dos pacientes e os comprovantes para conferir']),
+ ('equipe','Equipe','Cada pessoa entra com o próprio acesso.',
+  ['Login individual, com e-mail e senha', 'Atendente ou dona: cada um vê só o que precisa', 'Quem sai da clínica é desativado e perde o acesso na hora']),
+]
+tabs_in = ''.join(f'<input type="radio" name="tela" id="tela-{k}" class="sr"{" checked" if n == 0 else ""}>' for n, (k, *_r) in enumerate(telas))
+tabs_lb = ''.join(f'<label for="tela-{k}">{nome}</label>' for k, nome, *_r in telas)
+tabs_pn = ''.join(f'''<div class="tela-painel tela-{k}"><div class="tela-texto"><h3>{titulo}</h3><ul class="lista-check">{''.join(f'<li>{CHECK}<span>{i}</span></li>' for i in itens)}</ul></div>
+<figure class="tela-janela"><div class="janela-barra"><i></i><i></i><i></i><span>painel.noxia.com.br</span></div><img src="/assets/painel/{k}.webp" alt="Tela {nome} do painel NoxIA para clínicas, com dados de demonstração" loading="lazy" width="1440" height="900"></figure></div>''' for k, nome, titulo, itens in telas)
+painel_html = f'<div class="telas">{tabs_in}<div class="telas-abas" role="tablist" aria-label="Telas do painel">{tabs_lb}</div><div class="telas-paineis">{tabs_pn}</div></div>'
+
+auto = [
+ ('Na véspera','Lembrete com confirmação'), ('No dia','Horário, profissional e endereço'), ('Vaga aberta','Oferta para a lista de espera'),
+ ('Depois de uma falta','Pergunta se está tudo bem e oferece novo horário'), ('Parcela e orçamento','Lembrete de vencimento e orçamento sem resposta'), ('Retorno e pesquisa','Retorno pedido pelo profissional e nota de 0 a 10'),
+]
+auto_html = ''.join(f'<div class="auto"><span>{q}</span><b>{o}</b></div>' for q, o in auto)
+
+seg = [
+ ('pessoa','Cada um vê o que precisa','O profissional não vê valores; a recepção não lê a evolução.'),
+ ('cadeado','CPF e arquivos protegidos','Guardados criptografados, e cada abertura de ficha fica registrada.'),
+ ('escudo','Identidade antes de documentos','A IAna confere nascimento e final do CPF antes de mandar qualquer documento.'),
+ ('sync','Duas etapas e cópia diária','Login em duas etapas para quem administra e cópia de segurança todo dia.'),
+]
+seg_html = ''.join(f'<div class="card-noite"><span class="item-icone">{icone(ICONES[i])}</span><h3>{t}</h3><p>{d}</p></div>' for i, t, d in seg)
+
 pacotes = [
- {'nome':'Recepção','para':'Para parar de perder mensagem fora do horário.','preco':'<span class="conv">até 500 conversas/mês</span><span class="a-partir">a partir de</span><div class="preco">R$ 397 <small>/mês</small></div><span class="preco-a">+ implantação a partir de R$&nbsp;997</span>','botao':'Quero o Recepção',
-  'itens':['Atendimento 24 h no WhatsApp','Respostas com as informações da clínica','Painel para a equipe assumir as conversas','Ajustes mensais nas respostas']},
- {'nome':'Agenda','destaque':True,'para':'Para encher a agenda sem ocupar a recepção.','preco':'<span class="conv">até 1.000 conversas/mês</span><span class="a-partir">a partir de</span><div class="preco">R$ 597 <small>/mês</small></div><span class="preco-a">+ implantação a partir de R$&nbsp;1.497</span>','botao':'Quero o Agenda',
-  'itens':['Tudo do Recepção','Agendamento integrado à sua agenda','Confirmação e lembrete automáticos','Relatório semanal de atendimentos']},
- {'nome':'Completo','para':'Para clínicas com várias agendas e especialidades.','preco':'<span class="conv">até 2.000 conversas/mês</span><span class="a-partir">a partir de</span><div class="preco">R$ 897 <small>/mês</small></div><span class="preco-a">+ implantação a partir de R$&nbsp;1.997</span>','botao':'Quero o Completo',
-  'itens':['Tudo do Agenda','Várias agendas e especialidades','Retomada de orçamentos e retornos','Suporte prioritário']},
- {'nome':'Empresarial','para':'Para clínicas com bastante movimento.','preco':'<span class="conv">até 3.000 conversas/mês</span><span class="a-partir">a partir de</span><div class="preco">R$ 1.997 <small>/mês</small></div><span class="preco-a">+ implantação a partir de R$&nbsp;2.997</span>','botao':'Quero o Empresarial',
-  'itens':['Tudo do Completo','Integração com o sistema de gestão da clínica','Relatório mensal de atendimentos','Suporte prioritário']},
+ {'nome':'Essencial','para':'Para colocar a IAna e a recepção no ar.','preco':'<span class="a-partir">a partir de</span><div class="preco">R$ 497 <small>/mês</small></div><span class="preco-a">+ implantação R$&nbsp;997</span>','botao':'Quero o Essencial',
+  'itens':['IAna: dúvidas, agenda e lembretes','Agenda, recepção e cadastro','Até 2 profissionais e 800 conversas/mês']},
+ {'nome':'Clínica','destaque':True,'etiqueta':'Mais completo','para':'Para a clínica inteira num painel só.','preco':'<span class="a-partir">a partir de</span><div class="preco">R$ 997 <small>/mês</small></div><span class="preco-a">+ implantação R$&nbsp;1.997</span>','botao':'Quero o Clínica',
+  'itens':['Tudo do Essencial','Prontuário, documentos, financeiro e orçamentos','IAna completa: Pix, lista de espera, documentos e pesquisa','Até 4 profissionais e 2.000 conversas/mês']},
+ {'nome':'Clínica Plus','para':'Para equipes maiores e mais movimento.','preco':'<span class="a-partir">a partir de</span><div class="preco">R$ 1.797 <small>/mês</small></div><span class="preco-a">+ implantação R$&nbsp;2.997</span>','botao':'Quero o Clínica Plus',
+  'itens':['Tudo do Clínica','Até 8 profissionais e 4.000 conversas/mês','Atendimento prioritário e reunião mensal']},
 ]
 faq_cli = [
- ('Como a IAna ajuda a minha equipe?','Ela responde na hora, cuida das perguntas repetidas e do fora de horário e deixa cada conversa organizada no painel, com o histórico do paciente. A equipe resolve tudo mais rápido e assume qualquer conversa quando quiser.'),
- ('A IA dá orientação de saúde?','Não. Ela informa sobre a clínica e agenda. Qualquer pergunta clínica é passada para a sua equipe.'),
- ('Funciona no número que a clínica já usa?','Na maioria dos casos, sim. Na conversa inicial vemos o melhor caminho para o seu número.'),
- ('Funciona com a minha agenda?','Integramos com o Google Agenda e avaliamos o seu sistema de gestão na conversa inicial.'),
- ('E os dados dos pacientes?','Ficam em servidor dedicado, com acesso restrito e contrato de tratamento de dados conforme a LGPD.'),
+ ('Como a IAna ajuda a minha equipe?','Ela responde na hora, cuida das perguntas repetidas e do fora de horário, e deixa cada conversa organizada no painel, com o histórico do paciente. A equipe resolve tudo mais rápido e assume qualquer conversa com um clique.'),
+ ('Funciona também no atendimento presencial?','Sim. A recepção registra a chegada, controla a sala de espera, chama o paciente (inclusive pela TV da sala) e cadastra quem chega sem ter falado pelo WhatsApp. A agenda e a ficha são as mesmas para os dois.'),
+ ('A IA dá orientação de saúde?','Não. Ela informa sobre a clínica, agenda e cuida da parte administrativa. Qualquer pergunta clínica é passada para a sua equipe.'),
+ ('A clínica precisa trocar de número?','Não. A clínica continua com o mesmo número de WhatsApp.'),
+ ('Funciona com a minha agenda?','Você pode usar a agenda própria da NoxIA ou o Google Agenda. Cada profissional tem os seus horários, sala e bloqueios.'),
+ ('Preciso instalar alguma coisa?','Não. O painel abre no navegador, no computador ou no celular, e cada pessoa da equipe entra com o próprio login.'),
+ ('E os dados dos pacientes?','São tratados como dados de saúde: cada perfil vê só o que precisa, CPF e arquivos ficam criptografados, cada abertura de ficha é registrada, há login em duas etapas para quem administra e cópia de segurança diária, com contrato de tratamento de dados conforme a LGPD.'),
 ]
-clinicas = head('NoxIA para clínicas · Recepção no WhatsApp com IA', 'Sua clínica responde no WhatsApp em segundos, até de madrugada: tira dúvidas, marca e confirma consultas e chama a equipe quando precisa.', 'clinicas') + f'''
+clinicas = head('NoxIA para clínicas · IAna no WhatsApp e painel completo', 'A IAna atende os pacientes no WhatsApp e a equipe cuida de recepção, agenda, prontuário e financeiro num painel só. Até de madrugada.', 'clinicas') + f'''
 <header class="topo">{CEU}
-{nav('para clínicas', '', [('O que faz','#faz'),('Pacotes','#pacotes'),('Dúvidas','#duvidas'),('Para quem vende online','/agentes')])}
+{nav('para clínicas', '', [('O que faz','#faz'),('Painel','#painel'),('Pacotes','#pacotes'),('Dúvidas','#duvidas'),('Para quem vende online','/agentes')])}
 <section class="wrap hero hero-grid">
 <div>
-<h1>Sua clínica responde no WhatsApp em segundos. Até de madrugada.</h1>
-<p class="lead">A IAna é a recepcionista de IA que tira dúvidas, marca consultas e confirma horários, e chama a sua equipe sempre que o paciente precisa de uma pessoa.</p>
-<div class="acoes"><button type="button" class="btn btn-amarelo btn-conversar" data-demo>{BALAO} Conversar com a IAna agora</button><a class="btn btn-contorno" href="#pacotes">Ver pacotes</a></div>
+<p class="selo"><i></i>Plataforma completa para clínicas</p>
+<h1>Sua clínica atendendo no WhatsApp e no balcão. Até de madrugada.</h1>
+<p class="lead">A IAna atende os pacientes no WhatsApp. A equipe cuida de tudo num painel só: recepção, agenda, prontuário e financeiro.</p>
+<div class="acoes"><button type="button" class="btn btn-amarelo btn-conversar" data-demo>{BALAO} Conversar com a IAna agora</button><a class="btn btn-contorno" href="#painel">Ver o painel</a></div>
 <p class="demo-dica">Grátis e sem cadastro. Você escreve como se fosse um paciente e ela responde na hora.</p>
 </div>
 <div class="chat chat-demo">
@@ -236,23 +297,35 @@ clinicas = head('NoxIA para clínicas · Recepção no WhatsApp com IA', 'Sua cl
 </header>
 
 <main>
-<section id="faz" class="secao wrap">
-<h2 class="secao-titulo">O que a sua recepção para de fazer na mão.</h2>
-<div class="grade-2">{faz_html}</div>
-</section>
-
-<section class="wrap">
-<div class="faixa faixa-lilas faixa-flex" style="align-items:flex-start">
-<div style="flex:1 1 380px"><h2>Sua equipe vê tudo e assume quando quiser.</h2><p style="color:#2E2140">Todas as conversas ficam num painel compartilhado, no computador e no celular. A recepção e o dono acompanham em tempo real, respondem por cima da IA e veem o histórico de cada paciente.</p></div>
-<ul style="flex:1 1 320px;list-style:none;margin:0;padding:0;display:grid;gap:12px;font-weight:700">
-<li style="background:#fff;border-radius:14px;padding:15px 18px">Várias pessoas atendendo o mesmo número</li>
-<li style="background:#fff;border-radius:14px;padding:15px 18px">A IA para quando alguém da equipe assume</li>
-<li style="background:#fff;border-radius:14px;padding:15px 18px">Transferência automática para a recepção</li>
-</ul>
+<section class="secao wrap" style="padding-bottom:40px">
+<div class="faixa faixa-noite">
+<h2>Uma assistente no WhatsApp e um painel para a equipe. Trabalhando juntos.</h2>
+<div class="cards-3">{solucao_html}</div>
 </div>
 </section>
 
-<section class="secao wrap alerta-wpp">
+<section id="faz" class="secao wrap" style="padding-top:60px">
+<h2 class="secao-titulo">O que a recepção faz pelo WhatsApp, a IAna faz também.</h2>
+<div class="grade-2">{faz_html}</div>
+<p class="nota-secao">Entende áudio, se apresenta como assistente virtual e chama a equipe quando precisa.</p>
+</section>
+
+<section id="painel" class="secao-painel">
+<div class="wrap">
+<h2 class="secao-titulo">O painel da clínica.</h2>
+<p class="secao-sub">Tudo o que a recepção, os profissionais e a dona da clínica precisam, no computador ou no celular. Toque em cada tela.</p>
+{painel_html}
+<p class="nota-secao">Telas reais do painel, com dados de demonstração.</p>
+</div>
+</section>
+
+<section class="secao wrap">
+<h2 class="secao-titulo">Mensagens que a IAna manda sozinha, na hora certa.</h2>
+<div class="autos">{auto_html}</div>
+<p class="nota-secao">Só das 8h às 20h, no máximo duas por dia para cada paciente, nunca para quem pediu para não receber e nunca em massa.</p>
+</section>
+
+<section class="secao wrap alerta-wpp" style="padding-top:20px">
 <div>
 <h2 class="secao-titulo">Se o WhatsApp da clínica cair, vocês ficam sabendo na hora.</h2>
 <p class="secao-sub">Se o celular da clínica desconectar, a recepção recebe um aviso no WhatsApp com um link para reconectar pelo QR code, sem precisar chamar ninguém. E a gente acompanha a conexão de cada clínica o tempo todo.</p>
@@ -265,20 +338,31 @@ clinicas = head('NoxIA para clínicas · Recepção no WhatsApp com IA', 'Sua cl
 <figure class="prova"><div class="prova-tela"><img src="/assets/prova/wpp-reconexao.jpg" alt="Print real do aviso no WhatsApp informando que a conexão caiu, com o link de reconexão borrado" loading="lazy" width="1179" height="1570"></div><figcaption>Aviso real enviado pelo sistema. O link foi borrado por segurança.</figcaption></figure>
 </section>
 
+<section class="wrap">
+<div class="faixa faixa-noite">
+<p class="selo-amarelo">Segurança e LGPD</p>
+<h2>Dados de saúde tratados como dados de saúde.</h2>
+<div class="cards-4">{seg_html}</div>
+</div>
+</section>
+
 <section id="pacotes" class="secao wrap">
 <h2 class="secao-titulo">Pacotes</h2>
-<p class="secao-sub">Implantação única e mensalidade, em contrato simples. O pacote acompanha o volume de conversas da clínica.</p>
+<p class="secao-sub">Valores a partir de, com implantação única e mensalidade, em contrato simples.</p>
 {planos_html(pacotes, ' para a minha clínica')}
-<div class="sob-medida"><div><span class="conv">acima de 3.000 conversas/mês</span><h3>Clínicas maiores e redes</h3><p>Para mais de 3.000 conversas por mês ou várias unidades, o valor é calculado pela demanda: volume de conversas, número de unidades e integrações com o seu sistema. Fazemos a proposta depois de uma conversa de 20 minutos.</p><p class="nota-conv">Cada paciente diferente que escreve no mês conta como uma conversa.</p></div><a class="btn btn-amarelo" href="#" data-wpp="Olá! Minha clínica tem mais de 3.000 conversas por mês e quero uma proposta da NoxIA.">Pedir proposta sob medida</a></div>
+<p class="nota-secao">Profissional adicional R$ 97/mês · +1.000 conversas R$ 197/mês · Contrato mínimo de 3 meses.</p>
+<div class="sob-medida"><div><h3>Redes e várias unidades</h3><p>Para redes, várias unidades ou integração com o sistema que a clínica já usa, montamos uma proposta sob consulta depois de uma conversa de 20 minutos.</p></div><a class="btn btn-amarelo" href="#" data-wpp="Olá! Tenho uma rede ou várias unidades e quero uma proposta da NoxIA.">Pedir proposta</a></div>
 </section>
 
 <section class="wrap" style="padding-bottom:40px">
 <h2 class="secao-titulo">Do primeiro contato ao ar.</h2>
-<ol class="passos">
-<li><h3>Conversa de 20 minutos</h3><p>Entendemos como a clínica atende hoje, a agenda que usa e o que mais se repete no WhatsApp.</p></li>
-<li><h3>Configuramos com você</h3><p>Montamos as respostas, o tom e as regras. Você testa e aprova antes de qualquer paciente ver.</p></li>
-<li><h3>Vai ao ar e acompanhamos</h3><p>Ligamos no seu número e revisamos as conversas nas primeiras semanas.</p></li>
+<ol class="passos passos-4">
+<li><h3>Levantamento</h3><p>Até 2 horas para entender procedimentos, valores, convênios, profissionais e regras.</p></li>
+<li><h3>Configuração</h3><p>Montamos a base de conhecimento, as agendas e os acessos. A clínica revisa.</p></li>
+<li><h3>7 dias de testes</h3><p>A equipe testa tudo antes de abrir para os pacientes, e ajustamos o que precisar.</p></li>
+<li><h3>No ar</h3><p>WhatsApp ligado, equipe treinada e acompanhamento de perto nas primeiras semanas.</p></li>
 </ol>
+<p class="nota-secao">A clínica continua com o mesmo número de WhatsApp.</p>
 </section>
 
 <section id="duvidas" class="secao wrap">
@@ -286,7 +370,7 @@ clinicas = head('NoxIA para clínicas · Recepção no WhatsApp com IA', 'Sua cl
 {faq_html(faq_cli)}
 </section>
 
-{cta_mascote('Hoje à noite, quem vai responder os seus pacientes?', 'A gente mostra o atendente funcionando com as informações da sua clínica.', '<a class="btn btn-amarelo" href="#" data-wpp="Olá! Quero agendar uma demonstração do atendimento com IA para a minha clínica.">Agendar uma demonstração</a>', 'Eu respondo às 3h!')}
+{cta_mascote('Hoje à noite, quem vai responder os seus pacientes?', 'Converse com a IAna na nossa clínica de demonstração e marque uma conversa de 20 minutos para vermos a sua.', '<a class="btn btn-amarelo" href="#" data-wpp="Olá! Quero agendar uma demonstração da plataforma NoxIA para a minha clínica.">Agendar uma demonstração</a>', 'Eu respondo às 3h!')}
 </main>
 ''' + RODAPE
 
