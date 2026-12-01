@@ -389,7 +389,7 @@ clinicas = head('NoxIA para clínicas · IAna no WhatsApp e painel completo', 'A
 </section>
 
 <section id="duvidas" class="secao wrap">
-<h2 class="secao-titulo" style="margin-bottom:12px">Antes de chamar.</h2>
+<h2 class="secao-titulo" style="margin-bottom:12px">Perguntas frequentes</h2>
 {faq_html(faq_cli)}
 </section>
 
@@ -553,7 +553,7 @@ secretaria = head('NoxIA · Secretária com IA no WhatsApp para negócios com ag
 </section>
 
 <section id="duvidas" class="secao wrap">
-<h2 class="secao-titulo" style="margin-bottom:12px">Antes de chamar.</h2>
+<h2 class="secao-titulo" style="margin-bottom:12px">Perguntas frequentes</h2>
 {faq_html(faq_sec)}
 </section>
 
@@ -681,7 +681,7 @@ agentes = head('NoxIA para quem vende online · Time de agentes de IA', 'Lucro r
 </section>
 
 <section id="duvidas" class="secao wrap">
-<h2 class="secao-titulo" style="margin-bottom:12px">Antes de assinar.</h2>
+<h2 class="secao-titulo" style="margin-bottom:12px">Perguntas frequentes</h2>
 {faq_html(faq_ag)}
 </section>
 
