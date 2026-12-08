@@ -5,12 +5,13 @@
 <h3 align="center">A IA que trabalha enquanto você descansa.</h3>
 
 <p align="center">
-  Site institucional da <a href="https://noxia.com.br">NoxIA</a>, empresa de atendimento e vendas com IA para clínicas e empreendedores.
+  Site da <a href="https://noxia.com.br">NoxIA</a>: NoxIA Gestão, sistema de gestão com IA para clínicas e negócios (edição NoxIA Odonto para dentistas). Agentes de vendas como outros serviços.
 </p>
 
 <p align="center">
   <a href="https://noxia.com.br"><b>noxia.com.br</b></a> ·
   <a href="https://noxia.com.br/clinicas">Para clínicas</a> ·
+  <a href="https://noxia.com.br/odonto">NoxIA Odonto</a> ·
   <a href="https://noxia.com.br/agentes">Para quem vende online</a>
 </p>
 
@@ -20,7 +21,7 @@
 
 Site estático, rápido e sem framework, gerado por um script Python e publicado na Vercel.
 
-- **Gerador próprio:** `gen/build.py` monta as páginas (`index`, `clinicas`, `agentes`, `privacidade`) a partir de um único lugar, mantendo cabeçalho, rodapé e SEO consistentes.
+- **Gerador próprio:** `gen/build.py` monta as páginas (`index`, `odonto`, `clinicas`, `secretaria`, `agentes`, `privacidade`) a partir de um único lugar, mantendo cabeçalho, rodapé e SEO consistentes.
 - **Demo ao vivo:** a página de clínicas abre uma conversa real com a IAna, a atendente de IA da NoxIA, via widget do Chatwoot. O link `?demo=1` já abre a conversa.
 - **Rastreamento de conversões:** Google Ads e Pixel da Meta configurados num só arquivo (`assets/site.js`), com no máximo um disparo de cada conversão por visita.
 - **Provas reais:** vídeos e prints dos agentes de IA em produção em `assets/prova/`, servidos em WebP e MP4 leves.

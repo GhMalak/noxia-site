@@ -1,0 +1,13 @@
+SITE NOXIA — como colocar no ar
+
+1) WhatsApp: abra assets/site.js e troque '55DDDNUMERO' pelo seu número (ex.: '5561999998888').
+2) Vercel: vercel.com > Add New > Project > arraste esta pasta (ou suba num repositório do GitHub). Framework: "Other". Deploy.
+3) Domínio: no projeto da Vercel > Settings > Domains > adicione noxia.com.br e www.noxia.com.br.
+4) Registro.br: no domínio, escolha "Editar zona"/DNS do Registro.br e crie:
+   - tipo A,     nome (vazio/@), valor 76.76.21.21
+   - tipo CNAME, nome www,       valor cname.vercel-dns.com
+   (confira os valores que a própria Vercel mostrar na tela de Domains; eles mandam.)
+5) Google Ads/Analytics: cole a tag no <head> de cada página, no comentário "Google tag".
+Páginas: / (NoxIA Gestão), /odonto (NoxIA Odonto), /clinicas, /secretaria (outros negócios), /agentes (outros serviços), /privacidade.
+Para editar textos e preços: altere gen/build.py e rode  python gen/build.py  (gera os .html).
+Logos: assets/logo/
