@@ -71,14 +71,17 @@ RODAPE = f'''<footer class="rodape"><div class="wrap">
 <div><span class="marca-nome">Nox<span style="color:#FFD54A">IA</span></span><p style="margin-top:6px">NoxIA é uma marca da GM Ventures LTDA · CNPJ 68.642.773/0001-05</p><p>© <span data-ano>2026</span> · Brasília/DF</p></div>
 <div class="links"><a href="/">NoxIA Gestão</a><a href="/odonto">NoxIA Odonto</a><a href="/clinicas">Clínicas</a><a href="/secretaria">Outros negócios</a><a href="/agentes">Outros serviços</a><a href="/privacidade">Privacidade</a><a href="#" data-wpp="Olá! Vim pelo site da NoxIA.">Contato</a><a class="link-insta" href="https://www.instagram.com/n0x_ia/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@n0x_ia</a></div>
 </div></footer>
-<a class="wpp-flutuante" href="#" data-wpp="Olá! Vim pelo site da NoxIA." aria-label="Falar no WhatsApp">{WPP}</a>
+<a class="wpp-flutuante" href="#" data-wpp="Olá! Vim pelo site da NoxIA." aria-label="Falar no WhatsApp">{WPP}<span>Fale com a gente</span></a>
 <script src="/assets/site.js"></script>
 </body>
 </html>
 '''
 
+WPP_FAIXA = f'''<div class="wpp-faixa"><div><h3>Tire suas dúvidas agora no WhatsApp</h3><p>Fale com a nossa equipe: mostramos o sistema, montamos o plano certo para você e já reservamos o preço de lançamento.</p></div><a class="btn btn-wpp" href="#" data-wpp="Olá! Vi os planos no site da NoxIA e quero tirar umas dúvidas.">{WPP} Chamar no WhatsApp</a></div>'''
+
 def planos_html(planos, prefixo_btn):
     out = []
+    rodape = '' if 'agentes' in prefixo_btn else WPP_FAIXA
     for p in planos:
         cls = 'plano plano-destaque' if p.get('destaque') else 'plano'
         btn = 'btn btn-amarelo' if p.get('destaque') else 'btn btn-roxo'
@@ -86,8 +89,8 @@ def planos_html(planos, prefixo_btn):
         itens = ''.join(f'<li>{CHECK}<span>{i}</span></li>' for i in p['itens'])
         out.append(f'''<article class="{cls}">{etiqueta}<h3 class="nome">{p['nome']}</h3><p class="para">{p['para']}</p>
 <div>{p['preco']}</div><ul>{itens}</ul>
-<a class="{btn}" href="#" data-wpp="Olá! Tenho interesse no plano {p['nome']}{prefixo_btn}.">{p['botao']}</a></article>''')
-    return '<div class="planos">' + ''.join(out) + '</div>'
+<a class="{btn}" href="#" data-wpp="Olá! Tenho interesse no plano {p['nome']}{prefixo_btn}.">{WPP} {p['botao']}</a></article>''')
+    return '<div class="planos">' + ''.join(out) + '</div>' + rodape
 
 def faq_html(faq):
     return '<div class="faq">' + ''.join(f'<details><summary>{q}</summary><p>{r}</p></details>' for q, r in faq) + '</div>'
@@ -144,18 +147,21 @@ I = {
 
 
 PROMO_TXT = 'Lançamento: 50% de desconto nas 3 primeiras mensalidades.'
-PROMO_FAIXA = '<p class="promo-faixa"><b>Lançamento:</b> metade do preço nas 3 primeiras mensalidades, em qualquer plano. A implantação e os valores a partir do 4º mês seguem a tabela.</p>'
+PROMO_FAIXA = '<p class="promo-faixa"><b>Lançamento:</b> metade do preço nas 3 primeiras mensalidades, em qualquer plano. A implantação e a mensalidade a partir do 4º mês seguem o valor cheio.</p>'
+def fmt(v):
+    return f'{v:,}'.replace(',', '.')
 def promo(valor):
-    v = valor/2
-    txt = f'{v:,.2f}'.replace(',', 'X').replace('.', ',').replace('X', '.')
-    return f'<span class="promo-preco">R$&nbsp;{txt}/mês nos 3 primeiros meses</span>'
+    meia = (valor + 1) // 2
+    return (f'<span class="preco-de"><s>R$&nbsp;{fmt(valor)}</s></span>'
+            f'<div class="preco">R$ {fmt(meia)} <small>/mês</small></div>'
+            f'<span class="preco-meses">nos 3 primeiros meses</span>')
 PRECO_EXTRAS_CLI = 'Profissional adicional R$ 147/mês · +1.000 conversas R$ 197/mês · Plano anual: 2 meses grátis · Contrato mínimo de 6 meses.'
 pacotes_cli = [
- {'nome':'Essencial','para':'Para consultórios com até 2 profissionais.','preco':'<span class="a-partir">a partir de</span><div class="preco">R$ 897 <small>/mês</small></div>'+promo(897)+'<span class="preco-a">+ implantação R$&nbsp;1.497</span>','botao':'Quero o Essencial',
+ {'nome':'Essencial','para':'Para consultórios com até 2 profissionais.','preco':'<span class="a-partir">a partir de</span>'+promo(897)+'<span class="preco-a">+ implantação R$&nbsp;1.497</span>','botao':'Quero o Essencial',
   'itens':['IAna 24 h: dúvidas, agenda, confirmação, remarcação e lista de espera','Agenda, recepção e CRM de pacientes','Prontuário da especialidade e documentos em PDF','Financeiro e comprovantes de Pix','Até 2 profissionais e 1.000 conversas/mês']},
- {'nome':'Clínica','destaque':True,'etiqueta':'Mais escolhido','para':'Para a clínica inteira num sistema só.','preco':'<span class="a-partir">a partir de</span><div class="preco">R$ 1.697 <small>/mês</small></div>'+promo(1697)+'<span class="preco-a">+ implantação R$&nbsp;2.997</span>','botao':'Quero o Clínica',
+ {'nome':'Clínica','destaque':True,'etiqueta':'Mais escolhido','para':'Para a clínica inteira num sistema só.','preco':'<span class="a-partir">a partir de</span>'+promo(1697)+'<span class="preco-a">+ implantação R$&nbsp;2.997</span>','botao':'Quero o Clínica',
   'itens':['Tudo do Essencial','Orçamentos aprovados pelo WhatsApp','Trazer de volta: cuidado, saudade, aniversário e campanhas','Estoque com validade, kits e livro de controlados','Pacotes de sessões e portal do paciente','Até 6 profissionais e 3.000 conversas/mês']},
- {'nome':'Clínica Plus','para':'Para clínicas grandes e com convênios.','preco':'<span class="a-partir">a partir de</span><div class="preco">R$ 2.897 <small>/mês</small></div>'+promo(2897)+'<span class="preco-a">+ implantação R$&nbsp;4.997</span>','botao':'Quero o Clínica Plus',
+ {'nome':'Clínica Plus','para':'Para clínicas grandes e com convênios.','preco':'<span class="a-partir">a partir de</span>'+promo(2897)+'<span class="preco-a">+ implantação R$&nbsp;4.997</span>','botao':'Quero o Clínica Plus',
   'itens':['Tudo do Clínica','Convênios: guias TISS, senhas de autorização e lote XML','Nota fiscal de serviço','Gerente de conta, atendimento prioritário e reunião mensal','Até 12 profissionais e 6.000 conversas/mês']},
 ]
 COMPARA = """<div class="compara">
@@ -175,7 +181,7 @@ inicio = head('NoxIA Gestão · Sistema de gestão com IA', 'Agenda, clientes, p
 <p class="selo"><i></i>NoxIA Gestão · sistema de gestão com IA</p>
 <h1>Seu negócio inteiro num só sistema. E uma secretária de IA que não dorme.</h1>
 <p class="lead">Agenda, clientes, prontuário, orçamentos, financeiro e estoque num lugar só. A IAna atende no WhatsApp 24 horas, marca, remarca, manda orçamento e traz de volta quem sumiu.</p>
-<div class="acoes"><button type="button" class="btn btn-amarelo" data-demo>{BALAO} Conversar com a IAna agora</button><a class="btn btn-contorno" href="#gestao">Ver o sistema</a></div>
+<div class="acoes"><button type="button" class="btn btn-amarelo" data-demo>{BALAO} Conversar com a IAna agora</button><a class="btn btn-wpp" href="#" data-wpp="Olá! Vim pelo site e quero conhecer a NoxIA Gestão.">{WPP} Chamar no WhatsApp</a></div>
 <p class="demo-dica">Grátis e sem cadastro. Você escreve como se fosse um cliente e ela responde na hora.</p>
 </div>
 {fone_video('gestao', 'A NoxIA Gestão em 1 minuto')}
@@ -365,7 +371,7 @@ clinicas = head('NoxIA Gestão para clínicas · Sistema de gestão com IA', 'Re
 <p class="selo"><i></i>NoxIA Gestão para clínicas e consultórios</p>
 <h1>A clínica inteira num só sistema. Atendendo até de madrugada.</h1>
 <p class="lead">A IAna atende os pacientes no WhatsApp 24 horas. A equipe cuida de tudo num sistema só: recepção, agenda, prontuário da sua especialidade, orçamentos, financeiro, estoque e convênios.</p>
-<div class="acoes"><button type="button" class="btn btn-amarelo btn-conversar" data-demo>{BALAO} Conversar com a IAna agora</button><a class="btn btn-contorno" href="#painel">Ver o painel</a></div>
+<div class="acoes"><button type="button" class="btn btn-amarelo btn-conversar" data-demo>{BALAO} Conversar com a IAna agora</button><a class="btn btn-wpp" href="#" data-wpp="Olá! Vim pelo site e quero conhecer a NoxIA para a minha clínica.">{WPP} Chamar no WhatsApp</a></div>
 <p class="demo-dica">Grátis e sem cadastro. Você escreve como se fosse um paciente e ela responde na hora.</p>
 </div>
 <div class="chat chat-demo">
@@ -489,7 +495,7 @@ clinicas = head('NoxIA Gestão para clínicas · Sistema de gestão com IA', 'Re
 {faq_html(faq_cli)}
 </section>
 
-{cta_mascote('Hoje à noite, quem vai responder os seus pacientes?', 'Converse com a IAna na nossa clínica de demonstração e marque uma conversa de 20 minutos para vermos a sua.', '<a class="btn btn-amarelo" href="#" data-wpp="Olá! Quero agendar uma demonstração da plataforma NoxIA para a minha clínica.">Agendar uma demonstração</a>', 'Eu respondo às 3h!')}
+{cta_mascote('Hoje à noite, quem vai responder os seus pacientes?', 'Converse com a IAna na nossa clínica de demonstração e marque uma conversa de 20 minutos para vermos a sua.', f'<a class="btn btn-amarelo" href="#" data-wpp="Olá! Quero agendar uma demonstração da plataforma NoxIA para a minha clínica.">{WPP} Chamar no WhatsApp</a>', 'Eu respondo às 3h!')}
 </main>
 ''' + RODAPE
 
@@ -582,9 +588,9 @@ auto_sec = [
 auto_sec_html = ''.join(f'<div class="auto"><span>{q}</span><b>{o}</b></div>' for q, o in auto_sec)
 
 planos_neg = [
- {'nome':'Start','para':'Para quem atende sozinho ou em dupla.','preco':'<span class="a-partir">a partir de</span><div class="preco">R$ 497 <small>/mês</small></div>'+promo(497)+'<span class="preco-a">+ implantação R$&nbsp;997</span>','botao':'Quero o Start',
+ {'nome':'Start','para':'Para quem atende sozinho ou em dupla.','preco':'<span class="a-partir">a partir de</span>'+promo(497)+'<span class="preco-a">+ implantação R$&nbsp;997</span>','botao':'Quero o Start',
   'itens':['IAna 24 h: dúvidas, agenda, confirmação e remarcação','Agenda, clientes e lista de espera','Financeiro, Pix e comprovantes','Até 2 profissionais e 800 conversas/mês']},
- {'nome':'Equipe','destaque':True,'etiqueta':'Mais escolhido','para':'Para o negócio inteiro num sistema só.','preco':'<span class="a-partir">a partir de</span><div class="preco">R$ 997 <small>/mês</small></div>'+promo(997)+'<span class="preco-a">+ implantação R$&nbsp;1.997</span>','botao':'Quero o Equipe',
+ {'nome':'Equipe','destaque':True,'etiqueta':'Mais escolhido','para':'Para o negócio inteiro num sistema só.','preco':'<span class="a-partir">a partir de</span>'+promo(997)+'<span class="preco-a">+ implantação R$&nbsp;1.997</span>','botao':'Quero o Equipe',
   'itens':['Tudo do Start','Orçamentos aprovados pelo WhatsApp','Pacotes de sessões e estoque com validade','Trazer de volta: pós-atendimento, aniversário e campanhas','Até 6 profissionais e 2.000 conversas/mês']},
  {'nome':'Sob medida','para':'Para redes, franquias e várias unidades.','preco':'<div class="preco" style="font-size:30px">Sob consulta</div><span class="preco-a">depois de uma conversa de 20 minutos</span>','botao':'Pedir proposta',
   'itens':['Tudo do Equipe','Várias unidades e mais profissionais','Integração com o sistema que você já usa','Atendimento prioritário e reunião mensal']},
@@ -814,7 +820,8 @@ odonto = head('NoxIA Odonto · Sistema de gestão com IA para clínicas odontol�
 <p class="selo"><i></i>NoxIA Odonto · parte da NoxIA Gestão</p>
 <h1>A clínica odontológica inteira num só sistema.</h1>
 <p class="lead">Odontograma, plano de tratamento, orçamentos, financeiro, estoque e convênios. E a IAna atendendo os pacientes no WhatsApp 24 horas, remarcando quando o dentista tem um imprevisto e trazendo de volta quem sumiu.</p>
-<div class="acoes"><button type="button" class="btn btn-amarelo" data-demo>{BALAO} Conversar com a IAna agora</button><a class="btn btn-contorno" href="/assets/material/NoxIA-Odonto-para-dentistas.pdf" target="_blank" rel="noopener">Baixar o PDF</a></div>
+<div class="acoes"><button type="button" class="btn btn-amarelo" data-demo>{BALAO} Conversar com a IAna agora</button><a class="btn btn-wpp" href="#" data-wpp="Olá! Vim pelo site e quero conhecer a NoxIA Odonto.">{WPP} Chamar no WhatsApp</a></div>
+<p class="hero-pdf"><a href="/assets/material/NoxIA-Odonto-para-dentistas.pdf" target="_blank" rel="noopener">Baixar o PDF da NoxIA Odonto</a></p>
 <p class="demo-dica">Grátis e sem cadastro. Você escreve como se fosse um paciente e ela responde na hora.</p>
 </div>
 {fone_video('odonto', 'A NoxIA Odonto em 1 minuto')}
@@ -891,7 +898,7 @@ odonto = head('NoxIA Odonto · Sistema de gestão com IA para clínicas odontol�
 {faq_html(faq_odo)}
 </section>
 
-{cta_mascote('Hoje à noite, quem vai responder os seus pacientes?', 'Converse com a IAna na nossa clínica de demonstração e marque 20 minutos para vermos a sua.', '<a class="btn btn-amarelo" href="#" data-wpp="Olá! Quero ver a NoxIA Odonto funcionando na minha clínica.">Agendar uma demonstração</a>', 'Eu respondo às 3h!')}
+{cta_mascote('Hoje à noite, quem vai responder os seus pacientes?', 'Converse com a IAna na nossa clínica de demonstração e marque 20 minutos para vermos a sua.', f'<a class="btn btn-amarelo" href="#" data-wpp="Olá! Quero ver a NoxIA Odonto funcionando na minha clínica.">{WPP} Chamar no WhatsApp</a>', 'Eu respondo às 3h!')}
 </main>
 """ + RODAPE
 

@@ -562,9 +562,29 @@ body[data-pagina="clinicas"] .wpp-flutuante{right:auto;left:20px}
 @media (max-width:520px){.compara{grid-template-columns:1fr}}
 
 /* promoção de lançamento */
-.promo-preco{display:inline-block;margin-top:8px;padding:4px 10px;border-radius:999px;background:#FFD84D;color:#1B1036;font-size:13px;font-weight:800}
+.preco-de{display:block;font-size:24px;font-family:var(--display);font-weight:700;color:var(--suave,#8A82A0);margin-bottom:4px}
+.preco-de s{text-decoration-thickness:2px;text-decoration-color:#E5484D}
+.plano-destaque .preco-de{color:inherit;opacity:.75}
+.preco-meses{display:block;margin-top:4px;font-size:13px;font-weight:700;opacity:.8}
 .promo-faixa{max-width:760px;margin:4px 0 26px;padding:14px 20px;border-radius:14px;background:#FFF6CC;border:1px solid #F2D45C;color:#1B1036;text-align:left;font-size:16px}
 .promo-faixa b{font-weight:800}
+/* foco no WhatsApp */
+.btn-wpp{background:#25D366;color:#fff}
+.btn-wpp:hover{background:#1EBE5A;transform:translateY(-1px)}
+.btn svg{width:20px;height:20px;flex:none}
+.wpp-faixa{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:28px 0 8px;padding:24px 28px;border-radius:20px;background:#E8FBEF;border:1px solid #9BE7B6}
+.wpp-faixa h3{margin:0 0 6px;font-size:22px;color:#0B4A23}
+.wpp-faixa p{margin:0;color:#1F3B2A;max-width:620px}
+.wpp-faixa .btn{white-space:nowrap}
+.hero-pdf{margin-top:14px;font-size:15px}
+.hero-pdf a{color:inherit;opacity:.85}
+.wpp-flutuante span{display:none}
+@media (min-width:900px){
+  .wpp-flutuante{width:auto;height:auto;padding:14px 20px 14px 16px;border-radius:999px;display:flex;gap:10px;font-weight:800;text-decoration:none}
+  .wpp-flutuante span{display:inline}
+  .wpp-flutuante svg{width:26px;height:26px}
+}
+@media (max-width:700px){.wpp-faixa{flex-direction:column;align-items:stretch;text-align:left}.wpp-faixa .btn{width:100%}}
 
 /* === telas extras (gerado) === */
 #tela-controlados:checked~.telas-paineis .tela-controlados{display:grid}#tela-controlados:checked~.telas-abas label[for=tela-controlados]{background:var(--noite);color:var(--branco);box-shadow:none}#tela-controlados:focus-visible~.telas-abas label[for=tela-controlados]{outline:3px solid var(--amarelo);outline-offset:2px}
