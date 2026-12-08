@@ -77,7 +77,7 @@ RODAPE = f'''<footer class="rodape"><div class="wrap">
 </html>
 '''
 
-WPP_FAIXA = f'''<div class="wpp-faixa"><div><h3>Tire suas dúvidas agora no WhatsApp</h3><p>Fale com a nossa equipe: mostramos o sistema, montamos o plano certo para você e já reservamos o preço de lançamento.</p></div><a class="btn btn-wpp" href="#" data-wpp="Olá! Vi os planos no site da NoxIA e quero tirar umas dúvidas.">{WPP} Chamar no WhatsApp</a></div>'''
+WPP_FAIXA = f'''<div class="wpp-faixa"><div><h3>Tire suas dúvidas agora no WhatsApp</h3><p>Fale com a nossa equipe: mostramos o sistema, montamos o plano certo para você.</p></div><a class="btn btn-wpp" href="#" data-wpp="Olá! Vi os planos no site da NoxIA e quero tirar umas dúvidas.">{WPP} Chamar no WhatsApp</a></div>'''
 
 def planos_html(planos, prefixo_btn):
     out = []
@@ -146,8 +146,8 @@ I = {
 }
 
 
-PROMO_TXT = 'Lançamento: 50% de desconto nas 3 primeiras mensalidades.'
-PROMO_FAIXA = '<p class="promo-faixa"><b>Lançamento:</b> metade do preço nas 3 primeiras mensalidades, em qualquer plano. A implantação e a mensalidade a partir do 4º mês seguem o valor cheio.</p>'
+TESTE_TXT = '<b>15 dias de teste funcional · Primeiro pagamento só depois de 30 dias da plataforma funcionando.</b>'
+PROMO_FAIXA = ''
 def fmt(v):
     return f'{v:,}'.replace(',', '.')
 def promo(valor):
@@ -155,7 +155,7 @@ def promo(valor):
     return (f'<span class="preco-de"><s>R$&nbsp;{fmt(valor)}</s></span>'
             f'<div class="preco">R$ {fmt(meia)} <small>/mês</small></div>'
             f'<span class="preco-meses">nos 3 primeiros meses</span>')
-PRECO_EXTRAS_CLI = 'Profissional adicional R$ 147/mês · +1.000 conversas R$ 197/mês · Plano anual: 2 meses grátis · Contrato mínimo de 6 meses.'
+PRECO_EXTRAS_CLI = TESTE_TXT + '<br>Profissional adicional R$ 147/mês · +1.000 conversas R$ 197/mês · Plano anual: 2 meses grátis · Contrato mínimo de 6 meses.'
 pacotes_cli = [
  {'nome':'Essencial','para':'Para consultórios com até 2 profissionais.','preco':'<span class="a-partir">a partir de</span>'+promo(897)+'<span class="preco-a">+ implantação R$&nbsp;1.497</span>','botao':'Quero o Essencial',
   'itens':['IAna 24 h: dúvidas, agenda, confirmação, remarcação e lista de espera','Agenda, recepção e CRM de pacientes','Prontuário da especialidade e documentos em PDF','Financeiro e comprovantes de Pix','Até 2 profissionais e 1.000 conversas/mês']},
@@ -168,7 +168,7 @@ COMPARA = """<div class="compara">
 <div><span>Recepcionista CLT</span><b>≈ R$ 3.085</b><p>por mês com encargos, para 44 horas por semana.</p></div>
 <div><span>Horas de atendimento</span><b>168 h</b><p>por semana com a IAna, contra 44 de uma recepção. Noite, domingo e feriado incluídos.</p></div>
 <div><span>Exemplo de conta</span><b>R$ 2.100</b><p>6 atendimentos recuperados no mês, com ticket médio de R$ 350, já pagam o plano Clínica.</p></div>
-<div class="compara-nox"><span>NoxIA Gestão · Clínica</span><b>R$ 1.697</b><p>por mês: sistema completo e IAna 24 horas, juntos, para até 6 profissionais.</p></div>
+<div class="compara-nox"><span>NoxIA Gestão · Clínica</span><b>R$ 849</b><p>por mês nos 3 primeiros meses: sistema completo e IAna 24 horas, juntos, para até 6 profissionais.</p></div>
 </div><p class="nota-secao">A IAna não substitui a sua equipe: ela tira dela o repetitivo e o fora de horário. Custo da recepcionista: média nacional de 2026 (Portal Salário/CAGED). O exemplo de conta é ilustrativo; o retorno de cada clínica depende do movimento e do ticket.</p>"""
 
 # ---------------- INÍCIO ----------------
@@ -476,7 +476,7 @@ clinicas = head('NoxIA Gestão para clínicas · Sistema de gestão com IA', 'Re
 <ol class="passos passos-4">
 <li><h3>Levantamento</h3><p>Até 2 horas para entender procedimentos, valores, convênios, profissionais e regras.</p></li>
 <li><h3>Configuração</h3><p>Montamos a base de conhecimento, as agendas e os acessos. A clínica revisa.</p></li>
-<li><h3>7 dias de testes</h3><p>A equipe testa tudo antes de abrir para os pacientes, e ajustamos o que precisar.</p></li>
+<li><h3>15 dias de teste</h3><p>A equipe usa a plataforma funcionando de verdade e ajustamos o que precisar. O primeiro pagamento só vem depois de 30 dias no ar.</p></li>
 <li><h3>No ar</h3><p>WhatsApp ligado, equipe treinada e acompanhamento de perto nas primeiras semanas.</p></li>
 </ol>
 <p class="nota-secao">A clínica continua com o mesmo número de WhatsApp.</p>
@@ -652,7 +652,7 @@ secretaria = head('NoxIA Gestão para negócios com agenda · Sistema de gestão
 <ol class="passos passos-4">
 <li><h3>Levantamento</h3><p>Entendemos serviços, valores, profissionais, horários e regras do seu negócio.</p></li>
 <li><h3>Configuração</h3><p>Montamos as respostas, a agenda e os acessos da equipe. Você revisa.</p></li>
-<li><h3>7 dias de testes</h3><p>A equipe testa tudo antes de abrir para os clientes, e ajustamos o que precisar.</p></li>
+<li><h3>15 dias de teste</h3><p>A equipe usa a plataforma funcionando de verdade e ajustamos o que precisar. O primeiro pagamento só vem depois de 30 dias no ar.</p></li>
 <li><h3>No ar</h3><p>WhatsApp ligado, equipe treinada e acompanhamento de perto nas primeiras semanas.</p></li>
 </ol>
 <p class="nota-secao">O seu negócio continua com o mesmo número de WhatsApp.</p>
@@ -663,7 +663,7 @@ secretaria = head('NoxIA Gestão para negócios com agenda · Sistema de gestão
 <p class="secao-sub">Sistema de gestão e IAna juntos, por um valor só. Implantação única e mensalidade, em contrato simples.</p>
 {PROMO_FAIXA}
 {planos_html(planos_neg, ' para o meu negócio')}
-<p class="nota-secao">Profissional adicional R$ 97/mês · +1.000 conversas R$ 197/mês · Plano anual: 2 meses grátis · Contrato mínimo de 6 meses.</p>
+<p class="nota-secao">{TESTE_TXT}<br>Profissional adicional R$ 97/mês · +1.000 conversas R$ 197/mês · Plano anual: 2 meses grátis · Contrato mínimo de 6 meses.</p>
 </section>
 
 <section id="duvidas" class="secao wrap">
@@ -887,7 +887,7 @@ odonto = head('NoxIA Odonto · Sistema de gestão com IA para clínicas odontol�
 <ol class="passos passos-4">
 <li><h3>Levantamento</h3><p>Até 2 horas para entender procedimentos, valores, convênios, dentistas e regras.</p></li>
 <li><h3>Configuração</h3><p>Montamos a base de conhecimento, as agendas, o estoque e os acessos. A clínica revisa.</p></li>
-<li><h3>7 dias de testes</h3><p>A equipe testa tudo antes de abrir para os pacientes, e ajustamos o que precisar.</p></li>
+<li><h3>15 dias de teste</h3><p>A equipe usa a plataforma funcionando de verdade e ajustamos o que precisar. O primeiro pagamento só vem depois de 30 dias no ar.</p></li>
 <li><h3>No ar</h3><p>WhatsApp ligado, equipe treinada e acompanhamento de perto nas primeiras semanas.</p></li>
 </ol>
 <p class="nota-secao">A clínica continua com o mesmo número de WhatsApp.</p>
