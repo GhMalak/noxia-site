@@ -142,13 +142,20 @@ I = {
  'escudo': '<path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
 }
 
+
+PROMO_TXT = 'Lançamento: 50% de desconto nas 3 primeiras mensalidades.'
+PROMO_FAIXA = '<p class="promo-faixa"><b>Lançamento:</b> metade do preço nas 3 primeiras mensalidades, em qualquer plano. A implantação e os valores a partir do 4º mês seguem a tabela.</p>'
+def promo(valor):
+    v = valor/2
+    txt = f'{v:,.2f}'.replace(',', 'X').replace('.', ',').replace('X', '.')
+    return f'<span class="promo-preco">R$&nbsp;{txt}/mês nos 3 primeiros meses</span>'
 PRECO_EXTRAS_CLI = 'Profissional adicional R$ 147/mês · +1.000 conversas R$ 197/mês · Plano anual: 2 meses grátis · Contrato mínimo de 6 meses.'
 pacotes_cli = [
- {'nome':'Essencial','para':'Para consultórios com até 2 profissionais.','preco':'<span class="a-partir">a partir de</span><div class="preco">R$ 897 <small>/mês</small></div><span class="preco-a">+ implantação R$&nbsp;1.497</span>','botao':'Quero o Essencial',
+ {'nome':'Essencial','para':'Para consultórios com até 2 profissionais.','preco':'<span class="a-partir">a partir de</span><div class="preco">R$ 897 <small>/mês</small></div>'+promo(897)+'<span class="preco-a">+ implantação R$&nbsp;1.497</span>','botao':'Quero o Essencial',
   'itens':['IAna 24 h: dúvidas, agenda, confirmação, remarcação e lista de espera','Agenda, recepção e CRM de pacientes','Prontuário da especialidade e documentos em PDF','Financeiro e comprovantes de Pix','Até 2 profissionais e 1.000 conversas/mês']},
- {'nome':'Clínica','destaque':True,'etiqueta':'Mais escolhido','para':'Para a clínica inteira num sistema só.','preco':'<span class="a-partir">a partir de</span><div class="preco">R$ 1.697 <small>/mês</small></div><span class="preco-a">+ implantação R$&nbsp;2.997</span>','botao':'Quero o Clínica',
+ {'nome':'Clínica','destaque':True,'etiqueta':'Mais escolhido','para':'Para a clínica inteira num sistema só.','preco':'<span class="a-partir">a partir de</span><div class="preco">R$ 1.697 <small>/mês</small></div>'+promo(1697)+'<span class="preco-a">+ implantação R$&nbsp;2.997</span>','botao':'Quero o Clínica',
   'itens':['Tudo do Essencial','Orçamentos aprovados pelo WhatsApp','Trazer de volta: cuidado, saudade, aniversário e campanhas','Estoque com validade, kits e livro de controlados','Pacotes de sessões e portal do paciente','Até 6 profissionais e 3.000 conversas/mês']},
- {'nome':'Clínica Plus','para':'Para clínicas grandes e com convênios.','preco':'<span class="a-partir">a partir de</span><div class="preco">R$ 2.897 <small>/mês</small></div><span class="preco-a">+ implantação R$&nbsp;4.997</span>','botao':'Quero o Clínica Plus',
+ {'nome':'Clínica Plus','para':'Para clínicas grandes e com convênios.','preco':'<span class="a-partir">a partir de</span><div class="preco">R$ 2.897 <small>/mês</small></div>'+promo(2897)+'<span class="preco-a">+ implantação R$&nbsp;4.997</span>','botao':'Quero o Clínica Plus',
   'itens':['Tudo do Clínica','Convênios: guias TISS, senhas de autorização e lote XML','Nota fiscal de serviço','Gerente de conta, atendimento prioritário e reunião mensal','Até 12 profissionais e 6.000 conversas/mês']},
 ]
 COMPARA = """<div class="compara">
@@ -233,6 +240,7 @@ inicio = head('NoxIA Gestão · Sistema de gestão com IA', 'Agenda, clientes, p
 <section id="precos" class="secao wrap">
 <h2 class="secao-titulo">Um investimento que se paga.</h2>
 {COMPARA}
+{PROMO_FAIXA}
 <div class="acoes-centro"><a class="btn btn-roxo" href="/clinicas#pacotes">Ver planos para clínicas {SETA}</a><a class="btn btn-contorno-escuro" href="/secretaria#planos">Ver planos para outros negócios</a></div>
 </section>
 
@@ -449,6 +457,7 @@ clinicas = head('NoxIA Gestão para clínicas · Sistema de gestão com IA', 'Re
 <section id="pacotes" class="secao wrap">
 <h2 class="secao-titulo">Planos</h2>
 <p class="secao-sub">Sistema de gestão e IAna juntos, por um valor só. Implantação única e mensalidade, em contrato simples.</p>
+{PROMO_FAIXA}
 {planos_html(pacotes, ' para a minha clínica')}
 <p class="nota-secao">{PRECO_EXTRAS_CLI}</p>
 <h3 class="sub-titulo">Um investimento que se paga</h3>
@@ -573,9 +582,9 @@ auto_sec = [
 auto_sec_html = ''.join(f'<div class="auto"><span>{q}</span><b>{o}</b></div>' for q, o in auto_sec)
 
 planos_neg = [
- {'nome':'Start','para':'Para quem atende sozinho ou em dupla.','preco':'<span class="a-partir">a partir de</span><div class="preco">R$ 497 <small>/mês</small></div><span class="preco-a">+ implantação R$&nbsp;997</span>','botao':'Quero o Start',
+ {'nome':'Start','para':'Para quem atende sozinho ou em dupla.','preco':'<span class="a-partir">a partir de</span><div class="preco">R$ 497 <small>/mês</small></div>'+promo(497)+'<span class="preco-a">+ implantação R$&nbsp;997</span>','botao':'Quero o Start',
   'itens':['IAna 24 h: dúvidas, agenda, confirmação e remarcação','Agenda, clientes e lista de espera','Financeiro, Pix e comprovantes','Até 2 profissionais e 800 conversas/mês']},
- {'nome':'Equipe','destaque':True,'etiqueta':'Mais escolhido','para':'Para o negócio inteiro num sistema só.','preco':'<span class="a-partir">a partir de</span><div class="preco">R$ 997 <small>/mês</small></div><span class="preco-a">+ implantação R$&nbsp;1.997</span>','botao':'Quero o Equipe',
+ {'nome':'Equipe','destaque':True,'etiqueta':'Mais escolhido','para':'Para o negócio inteiro num sistema só.','preco':'<span class="a-partir">a partir de</span><div class="preco">R$ 997 <small>/mês</small></div>'+promo(997)+'<span class="preco-a">+ implantação R$&nbsp;1.997</span>','botao':'Quero o Equipe',
   'itens':['Tudo do Start','Orçamentos aprovados pelo WhatsApp','Pacotes de sessões e estoque com validade','Trazer de volta: pós-atendimento, aniversário e campanhas','Até 6 profissionais e 2.000 conversas/mês']},
  {'nome':'Sob medida','para':'Para redes, franquias e várias unidades.','preco':'<div class="preco" style="font-size:30px">Sob consulta</div><span class="preco-a">depois de uma conversa de 20 minutos</span>','botao':'Pedir proposta',
   'itens':['Tudo do Equipe','Várias unidades e mais profissionais','Integração com o sistema que você já usa','Atendimento prioritário e reunião mensal']},
@@ -646,6 +655,7 @@ secretaria = head('NoxIA Gestão para negócios com agenda · Sistema de gestão
 <section id="planos" class="secao wrap">
 <h2 class="secao-titulo">Planos</h2>
 <p class="secao-sub">Sistema de gestão e IAna juntos, por um valor só. Implantação única e mensalidade, em contrato simples.</p>
+{PROMO_FAIXA}
 {planos_html(planos_neg, ' para o meu negócio')}
 <p class="nota-secao">Profissional adicional R$ 97/mês · +1.000 conversas R$ 197/mês · Plano anual: 2 meses grátis · Contrato mínimo de 6 meses.</p>
 </section>
@@ -858,6 +868,7 @@ odonto = head('NoxIA Odonto · Sistema de gestão com IA para clínicas odontol�
 <section id="pacotes" class="secao wrap">
 <h2 class="secao-titulo">Planos</h2>
 <p class="secao-sub">Sistema odontológico e IAna juntos, por um valor só. Implantação única e mensalidade, em contrato simples.</p>
+{PROMO_FAIXA}
 {planos_html(pacotes_cli, ' da NoxIA Odonto')}
 <p class="nota-secao">{PRECO_EXTRAS_CLI} Redes e várias unidades: NoxIA Enterprise, sob proposta.</p>
 <h3 class="sub-titulo">Um investimento que se paga</h3>
